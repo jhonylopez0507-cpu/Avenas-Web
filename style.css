@@ -836,3 +836,267 @@ button:hover {
 .tarjeta-plan .plan-botones {
   margin-top: auto;
 }
+
+/* 15. Efecto inmersivo: frasco flotante, piezas con profundidad y fondo */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Con zoom o enlaces internos, la barra fija no tapa el contenido */
+section[id],
+.tarjeta[id],
+h2[id] {
+  scroll-margin-top: 90px;
+}
+
+.hero-cafe {
+  overflow: hidden;
+}
+
+.hero-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-hero-cafe {
+  padding: 14px 32px;
+  border-radius: 999px;
+}
+
+.btn-hero-lleno {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  color: #0f172a;
+}
+
+.hero-miniaturas {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2.2rem;
+}
+
+.hero-miniaturas a {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.hero-miniaturas a:hover,
+.hero-miniaturas a:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--color-acento);
+}
+
+.hero-miniaturas img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-imagen {
+  position: relative;
+  align-items: center;
+  min-height: 560px;
+  perspective: 1100px;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 620px;
+  height: 620px;
+  margin: -310px 0 0 -310px;
+  background: radial-gradient(
+    circle,
+    rgba(251, 191, 36, 0.42) 0%,
+    rgba(22, 163, 74, 0.28) 38%,
+    transparent 68%
+  );
+  pointer-events: none;
+  animation: pulsoGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes pulsoGlow {
+  from {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.hero-sombra {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 260px;
+  height: 34px;
+  margin-left: -130px;
+  border-radius: 50%;
+  background: radial-gradient(rgba(0, 0, 0, 0.55), transparent 70%);
+}
+
+.frasco-hero {
+  position: relative;
+  width: auto;
+  height: 490px;
+  transform: rotate(6deg);
+  will-change: transform;
+}
+
+.pieza {
+  position: absolute;
+  width: 62px;
+  height: auto;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pieza-1 {
+  top: 6%;
+  left: 16%;
+  width: 46px;
+  filter: blur(1px);
+}
+.pieza-2 {
+  top: 2%;
+  right: 14%;
+  width: 58px;
+}
+.pieza-3 {
+  top: 48%;
+  right: 5%;
+  width: 40px;
+  filter: blur(1.5px);
+}
+.pieza-4 {
+  top: 36%;
+  left: 6%;
+  width: 70px;
+}
+.pieza-5 {
+  bottom: 14%;
+  left: 12%;
+  width: 78px;
+}
+.pieza-6 {
+  bottom: 8%;
+  right: 10%;
+  width: 92px;
+}
+.pieza-7 {
+  top: 24%;
+  right: 9%;
+  width: 60px;
+}
+
+/* Granos y chocolates detrás del menú y los planes */
+#sabores,
+#suscripciones {
+  position: relative;
+  isolation: isolate;
+}
+
+.deco {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.deco-a {
+  top: 6%;
+  left: -90px;
+  width: 110px;
+}
+.deco-b {
+  top: 42%;
+  right: -100px;
+  width: 130px;
+  filter: blur(2px);
+}
+.deco-c {
+  top: 78%;
+  left: -100px;
+  width: 90px;
+  filter: blur(1px);
+}
+
+@media (min-width: 781px) {
+  .navbar .nav-links {
+    margin-left: auto;
+    margin-right: 1.5rem;
+  }
+  .navbar .nav-derecha {
+    order: 3;
+  }
+}
+
+@media (max-width: 780px) {
+  .hero-cafe {
+    padding: 3rem 1.5rem;
+    gap: 2rem;
+  }
+  .hero-imagen {
+    min-height: 440px;
+  }
+  .frasco-hero {
+    height: 380px;
+  }
+  .hero-glow {
+    width: 460px;
+    height: 460px;
+    margin: -230px 0 0 -230px;
+  }
+  .pieza {
+    scale: 0.8;
+  }
+  .deco-a,
+  .deco-c {
+    left: -45px;
+    width: 70px;
+  }
+  .deco-b {
+    right: -45px;
+    width: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow {
+    animation: none;
+  }
+}
+
+/* 16. Ajustes por tamaño de pantalla */
+@media (min-width: 781px) {
+  .hero-cafe {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .franja-plan {
+    padding: 1.5rem;
+  }
+  .plan-texto,
+  .plan-imagen {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+}

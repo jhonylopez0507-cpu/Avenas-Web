@@ -164,9 +164,7 @@ function renderCarrito() {
 }
 
 function construirMensajePedido() {
-  if (carrito.length === 0) return "";
-
-  let mensaje = "¡Hola! Quiero pedir lo siguiente:%0A%0A";
+  let mensaje = "¡Hola! Quiero pedir lo siguiente:\n\n";
   let total = 0;
 
   carrito.forEach((item) => {
@@ -175,16 +173,18 @@ function construirMensajePedido() {
     const extrasTexto = item.extras.length
       ? ` (${item.extras.map((e) => e.nombre).join(" + ")})`
       : "";
-    mensaje += `• ${item.cantidad}x ${item.nombre}${extrasTexto} - $${subtotal}%0A`;
+    mensaje += `• ${item.cantidad}x ${item.nombre}${extrasTexto} - $${subtotal}\n`;
   });
 
-  mensaje += `%0ATotal: $${total} MXN%0ANos vemos en el Smart Fit Tepozanes.`;
+  mensaje += `\nTotal: $${total} MXN\n\n`;
+  mensaje += "Me gustaría coordinar un punto medio de entrega.\n";
+  mensaje += "Mi zona o gimnasio es: ";
   return mensaje;
 }
 
 function enviarPedidoPorWhatsApp() {
   if (carrito.length === 0) return;
-  const mensaje = construirMensajePedido();
+  const mensaje = encodeURIComponent(construirMensajePedido());
   window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${mensaje}`, "_blank");
 }
 
@@ -254,3 +254,72 @@ const observador = new IntersectionObserver(
 tarjetas.forEach((tarjeta) => {
   observador.observe(tarjeta);
 });
+
+// --- EFECTO INMERSIVO (profundidad con el mouse, flotación y scroll) ---
+const sinAnimacion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+const heroSeccion = document.getElementById("inicio");
+const heroEscena = document.getElementById("heroEscena");
+const frascoHero = document.getElementById("frascoHero");
+
+if (heroEscena && frascoHero && !sinAnimacion) {
+  const piezas = heroEscena.querySelectorAll(".pieza");
+  const decoraciones = document.querySelectorAll(".deco");
+
+  // Posición del cursor de -0.5 a 0.5. "actual" persigue a "destino"
+  // poco a poco, y por eso el movimiento se siente suave.
+  const destino = { x: 0, y: 0 };
+  const actual = { x: 0, y: 0 };
+
+  heroSeccion.addEventListener("pointermove", (evento) => {
+    if (evento.pointerType !== "mouse") return;
+    const rect = heroSeccion.getBoundingClientRect();
+    destino.x = (evento.clientX - rect.left) / rect.width - 0.5;
+    destino.y = (evento.clientY - rect.top) / rect.height - 0.5;
+  });
+
+  heroSeccion.addEventListener("pointerleave", () => {
+    destino.x = 0;
+    destino.y = 0;
+  });
+
+  function animarEscena(tiempo) {
+    const t = tiempo / 1000;
+    actual.x += (destino.x - actual.x) * 0.07;
+    actual.y += (destino.y - actual.y) * 0.07;
+
+    // El hero solo se anima mientras está en pantalla
+    if (window.scrollY < heroSeccion.offsetTop + heroSeccion.offsetHeight) {
+      const flotar = Math.sin(t * 1.1) * 12;
+      const girar = Math.sin(t * 0.7) * 7;
+
+      frascoHero.style.transform =
+        `translate3d(${actual.x * 34}px, ${actual.y * 24 + flotar}px, 0) ` +
+        `rotateY(${actual.x * 34 + girar}deg) rotateX(${actual.y * -18}deg) rotate(6deg)`;
+
+      piezas.forEach((pieza, i) => {
+        const profundidad = Number(pieza.dataset.profundidad);
+        const x =
+          actual.x * -profundidad * 1.6 + Math.cos(t * 0.6 + i * 1.7) * 8;
+        const y =
+          actual.y * -profundidad * 1.6 +
+          Math.sin(t * 0.9 + i * 2.1) * 14 -
+          window.scrollY * profundidad * 0.004;
+        const giro = i * 55 + Math.sin(t * 0.5 + i) * 25;
+        pieza.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${giro}deg)`;
+      });
+    }
+
+    // Granos y chocolates de fondo: se mueven a otra velocidad que la página
+    decoraciones.forEach((deco, i) => {
+      const seccion = deco.parentElement.getBoundingClientRect();
+      const y = seccion.top * Number(deco.dataset.velocidad);
+      deco.style.transform = `translate3d(0, ${y}px, 0) rotate(${i * 70 + y * 0.3}deg)`;
+    });
+
+    requestAnimationFrame(animarEscena);
+  }
+
+  requestAnimationFrame(animarEscena);
+}

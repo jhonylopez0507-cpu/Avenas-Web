@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Avenas Trasnochadas: avena preparada la noche anterior, entregada fresca en Smart Fit Tepozanes. Pide tu individual o suscríbete a un plan semanal, quincenal o mensual."
+      content="Avenas Trasnochadas: avena preparada la noche anterior, con entrega en puntos medios entre gimnasios, a coordinar por WhatsApp. Pide tu individual o suscríbete a un plan semanal, quincenal o mensual."
     />
     <title>Avenas Trasnochadas - Pedidos</title>
 
@@ -59,17 +59,87 @@
         <h1>Avena que <em>rinde</em>, no que sobra</h1>
         <p class="hero-parrafo">
           Preparamos tu avena la noche anterior con fruta fresca y toppings
-          reales. La recoges o te la llevamos directo a Smart Fit Tepozanes,
-          lista para después de entrenar.
+          reales. Coordinamos por WhatsApp un punto medio entre gimnasios, en la
+          zona que te quede mejor.
         </p>
-        <a href="#clasicas" class="btn-hero-cafe">Pedir ahora</a>
+        <div class="hero-botones">
+          <a href="#clasicas" class="btn-hero-cafe btn-hero-lleno"
+            >Pedir ahora</a
+          >
+          <a href="#suscripciones" class="btn-hero-cafe">Ver planes</a>
+        </div>
+        <div class="hero-miniaturas">
+          <a href="#sabor-moka" aria-label="Ver Despertador Moka"
+            ><img src="img/DespertadorMoka1.jpeg" alt=""
+          /></a>
+          <a href="#sabor-frutos-rojos" aria-label="Ver Frutos Rojos"
+            ><img src="img/FrutosRojos1.jpeg" alt=""
+          /></a>
+          <a href="#sabor-mango" aria-label="Ver Mango Tropical"
+            ><img src="img/MangoTropical1.jpeg" alt=""
+          /></a>
+          <a href="#sabor-matcha" aria-label="Ver Matcha Fresa"
+            ><img src="img/MatchaFresa1.jpeg" alt=""
+          /></a>
+        </div>
       </div>
 
-      <div class="hero-imagen">
+      <div class="hero-imagen" id="heroEscena">
+        <div class="hero-glow"></div>
+        <div class="hero-sombra"></div>
+
+        <!-- data-profundidad: mientras más alto, más se mueve la pieza -->
         <img
-          src="img/DespertadorMoka1.jpeg"
-          alt="Avena Despertador Moka"
-          class="img-flotante-gigante"
+          src="img/grano-cafe.webp"
+          alt=""
+          class="pieza pieza-1"
+          data-profundidad="22"
+        />
+        <img
+          src="img/chocolate.webp"
+          alt=""
+          class="pieza pieza-2"
+          data-profundidad="30"
+        />
+        <img
+          src="img/grano-cafe.webp"
+          alt=""
+          class="pieza pieza-3"
+          data-profundidad="16"
+        />
+
+        <img
+          src="img/frasco-moka.webp"
+          alt="Frasco de avena Despertador Moka con chocolate y granos de café"
+          class="frasco-hero"
+          id="frascoHero"
+          width="731"
+          height="1208"
+        />
+
+        <img
+          src="img/grano-cafe.webp"
+          alt=""
+          class="pieza pieza-4"
+          data-profundidad="60"
+        />
+        <img
+          src="img/chocolate.webp"
+          alt=""
+          class="pieza pieza-5"
+          data-profundidad="48"
+        />
+        <img
+          src="img/grano-cafe.webp"
+          alt=""
+          class="pieza pieza-6"
+          data-profundidad="75"
+        />
+        <img
+          src="img/grano-cafe.webp"
+          alt=""
+          class="pieza pieza-7"
+          data-profundidad="40"
         />
       </div>
     </header>
@@ -111,8 +181,10 @@
           </article>
           <article class="tarjeta-feature">
             <span class="icono-feature">🏋️</span>
-            <h3>Entrega en tu gym</h3>
-            <p>Recíbela directo en Smart Fit Tepozanes, sin desviarte.</p>
+            <h3>Entrega en un punto medio</h3>
+            <p>
+              Dinos tu zona o tu gimnasio y acordamos por WhatsApp dónde vernos.
+            </p>
           </article>
           <article class="tarjeta-feature">
             <span class="icono-feature">♻️</span>
@@ -124,6 +196,27 @@
 
       <!-- ===== MENÚ ===== -->
       <section id="sabores">
+        <img
+          src="img/grano-cafe.webp"
+          alt=""
+          class="deco deco-a"
+          data-velocidad="0.12"
+          loading="lazy"
+        />
+        <img
+          src="img/chocolate.webp"
+          alt=""
+          class="deco deco-b"
+          data-velocidad="-0.1"
+          loading="lazy"
+        />
+        <img
+          src="img/grano-cafe.webp"
+          alt=""
+          class="deco deco-c"
+          data-velocidad="0.2"
+          loading="lazy"
+        />
         <span class="subtitulo-destacado centrado">Nuestro menú</span>
         <h2 id="clasicas" class="titulo-categoria">Clásicas</h2>
         <div class="grid-productos">
@@ -337,7 +430,7 @@
             </div>
           </article>
 
-          <article class="tarjeta">
+          <article class="tarjeta" id="sabor-moka">
             <img
               src="img/DespertadorMoka1.jpeg"
               alt="Avena Despertador Moka"
@@ -382,7 +475,7 @@
 
         <h2 id="refrescantes" class="titulo-categoria">Refrescantes</h2>
         <div class="grid-productos">
-          <article class="tarjeta">
+          <article class="tarjeta" id="sabor-frutos-rojos">
             <img
               src="img/FrutosRojos1.jpeg"
               alt="Avena Frutos Rojos"
@@ -422,7 +515,7 @@
             </div>
           </article>
 
-          <article class="tarjeta">
+          <article class="tarjeta" id="sabor-mango">
             <img
               src="img/MangoTropical1.jpeg"
               alt="Avena Mango Tropical"
@@ -502,7 +595,7 @@
             </div>
           </article>
 
-          <article class="tarjeta">
+          <article class="tarjeta" id="sabor-matcha">
             <img
               src="img/MatchaFresa1.jpeg"
               alt="Avena Matcha Fresa"
@@ -546,14 +639,28 @@
 
       <!-- ===== SUSCRIPCIONES ===== -->
       <section id="suscripciones">
+        <img
+          src="img/chocolate.webp"
+          alt=""
+          class="deco deco-a"
+          data-velocidad="0.14"
+          loading="lazy"
+        />
+        <img
+          src="img/grano-cafe.webp"
+          alt=""
+          class="deco deco-b"
+          data-velocidad="-0.12"
+          loading="lazy"
+        />
         <div class="franja-plan">
           <div class="plan-texto">
             <span class="subtitulo-destacado">Suscripciones</span>
             <h2>Tu avena de lunes a sábado, sin pensarlo</h2>
             <p>
-              Elige tu plan y recibe una avena por cada día que abre el
-              gimnasio. Entre más largo el plan, menos pagas por avena. Renueva
-              con tus frascos limpios y obtén precio Eco-Swap.
+              Elige tu plan y ten una avena para cada día, de lunes a sábado.
+              Entre más largo el plan, menos pagas por avena. Renueva con tus
+              frascos limpios y obtén precio Eco-Swap.
             </p>
             <p class="plan-nota">
               Promo en extras: en cualquier plan pagas la proteína o creatina de
@@ -747,8 +854,11 @@
 
       <div class="footer-col">
         <h4>Horario de entrega</h4>
-        <p>Lunes a Sabado: 6:00 am – 23:00 pm</p>
-        <p>Punto de entrega: HD SPORT FITNESS</p>
+        <p>Lunes a sábado: 6:00 am – 11:00 pm</p>
+        <p>
+          Punto de entrega: puntos medios entre gimnasios, a coordinar por
+          WhatsApp
+        </p>
       </div>
 
       <div class="footer-col">
