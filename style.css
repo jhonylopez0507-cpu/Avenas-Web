@@ -1239,3 +1239,24 @@ h2[id] {
   max-width: 100%;
   height: auto;
 }
+
+/* 20. Encabezado en celular: logo más chico y aire entre los elementos */
+@media (max-width: 780px) {
+  .navbar {
+    padding: 0.8rem 1.2rem;
+    gap: 1.2rem;
+  }
+  .navbar .logo {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .navbar .logo-imagen {
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+  }
+  .navbar .nav-derecha {
+    flex: 0 0 auto;
+    gap: 0.9rem;
+  }
+}
