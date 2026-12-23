@@ -1,108 +1,89 @@
-# 🥣 OatFit — Avenas Trasnochadas
+# 🌙 La Trasnochada — Avenas de una noche
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Status](https://img.shields.io/badge/status-en%20desarrollo-yellow)
-![License](https://img.shields.io/badge/license-MIT-green)
-
-Aplicación web interactiva para digitalizar la venta de avenas artesanales orientadas a clientes de gimnasio, optimizando el flujo de pedidos mediante WhatsApp.
 
 🔗 **[Ver proyecto en vivo](https://jhonylopez0507-cpu.github.io/Avenas-Web/)**
 
----
-
-## 📑 Tabla de contenidos
-
-- [Descripción](#-descripción-del-proyecto)
-- [Características](#-características-principales)
-- [Capturas de pantalla](#-capturas-de-pantalla)
-- [Tecnologías](#-tecnologías-utilizadas)
-- [Estructura del proyecto](#-estructura-del-proyecto)
-- [Instalación y uso local](#-instalación-y-uso-local)
-- [Roadmap](#-roadmap)
-- [Créditos](#-créditos)
-- [Licencia](#-licencia)
-- [Autor](#-autor)
-
----
-
 ## 📖 Descripción del proyecto
 
-Este sitio fue diseñado y programado desde cero, tomando como referencia estructural una plantilla de "Cafe Website" de Figma y adaptándola a una marca propia de nutrición fitness. El objetivo es ofrecer una experiencia de usuario ágil y moderna, con un carrito de compras funcional y un flujo de pedido que termina directamente en WhatsApp, sin necesidad de un backend.
-
-## ✨ Características principales
-
-- 🎨 **Diseño UI/UX premium** — efecto _glassmorphism_ (cristal esmerilado) sobre fondo oscuro animado.
-- 🛒 **Carrito de compras dinámico** — panel lateral en JavaScript puro que agrega productos, permite personalizarlos (proteína, creatina) y calcula el total en tiempo real.
-- ♻️ **Sistema Eco-Swap** — descuento automático por devolver envases de vidrio limpios.
-- 💬 **Integración con WhatsApp** — arma el mensaje de pedido completo (productos, extras, cantidades y total) y lo envía directo al chat del negocio.
-- 📱 **Totalmente responsive** — adaptado a móvil, con menú de navegación tipo _sticky_ y hamburguesa en pantallas pequeñas.
-- ⚡ **Sin dependencias** — 100% HTML, CSS y JavaScript vanilla, sin frameworks ni build tools.
-
-## 📸 Capturas de pantalla
+La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anterior, pensado para personas que entrenan. El cliente elige sus sabores o un plan, agrega proteína o creatina y envía su pedido completo por WhatsApp, donde se coordina la entrega en un punto medio entre gimnasios.
 
 ![Vista principal](./screenshots/hero.png)
 ![Menú](./screenshots/menu.png)
 ![Carrito de compras](./screenshots/carrito.png)
 
-## 🛠 Tecnologías utilizadas
+## 🔎 Qué encontrarás aquí
 
-| Tecnología              | Uso                                          |
-| ----------------------- | -------------------------------------------- |
-| HTML5                   | Estructura semántica del sitio               |
-| CSS3 (Flexbox, Grid)    | Maquetación responsive y animaciones         |
-| JavaScript (Vanilla JS) | Lógica del carrito, WhatsApp e interacciones |
-| Figma                   | Referencia de estructura visual              |
-| Prettier                | Formato de código consistente                |
-| GitHub Pages            | Hospedaje del sitio                          |
+- **Inicio inmersivo:** un frasco que flota frente a la luna y se inclina con el mouse.
+- **Menú de 10 sabores** en tres categorías: clásicas, postres y refrescantes.
+- **Planes semanal, quincenal y mensual**, con 6 avenas por semana.
+- **Precio Eco-Swap** para quien renueva y devuelve sus frascos limpios.
+- **Carrito lateral** con extras, cantidades y total.
+- **Pedido por WhatsApp** con el detalle ya escrito.
 
-## 📂 Estructura del proyecto
+## ⚙️ Características técnicas
+
+- HTML semántico y diseño adaptable a celular, tableta y computadora.
+- Animación de profundidad con `requestAnimationFrame` y transformaciones 3D de CSS.
+- Aparición de tarjetas al hacer scroll con `IntersectionObserver`.
+- Carrito guardado en `localStorage`, para no perderlo al recargar.
+- Mensaje de WhatsApp codificado con `encodeURIComponent`.
+- Respeta la preferencia del sistema de reducir el movimiento.
+
+## 🧩 Cómo se hizo
+
+1. Se partió de la estructura visual de una plantilla de Figma, adaptada a una marca propia.
+2. Se maquetó con Flexbox y Grid, primero la estructura y después los estilos.
+3. Se programó el carrito y el mensaje de WhatsApp con JavaScript puro.
+4. Se diseñaron el logo, la etiqueta y la escena del inicio.
+5. Se probó en computadora y celular, y se publicó en GitHub Pages.
 
 ```
 Avenas-Web/
-├── .editorconfig    # Reglas de formato consistentes entre editores
-├── .gitignore       # Archivos y carpetas que Git debe ignorar
-├── .prettierignore  # Archivos que Prettier no debe formatear
-├── favicon.ico      # Ícono del sitio
-├── index.html       # Estructura y contenido del sitio
-├── style.css        # Estilos, paleta de colores y animaciones
-├── app.js           # Lógica del carrito y WhatsApp
-├── img/             # Fotografías de los productos
-└── screenshots/     # Capturas de pantalla para este README
+├── index.html      # Estructura y contenido
+├── style.css       # Estilos y animaciones
+├── app.js          # Carrito, WhatsApp y efecto inmersivo
+├── favicon.ico     # Ícono de la pestaña
+├── favicon.svg     # Ícono en vector
+├── img/            # Logo y fotografías
+└── screenshots/    # Capturas de este README
 ```
 
-## 💻 Instalación y uso local
+## 💻 Instalación y uso
 
 ```bash
-# Clona el repositorio
-git clone https://github.com/jhonylopez0507-cpu/Avenas-Web.git
-
-# Entra a la carpeta
+git clone git@github.com:jhonylopez0507-cpu/Avenas-Web.git
 cd Avenas-Web
-
-# Ábrelo con Live Server (VS Code) o simplemente abre index.html en tu navegador
 ```
 
-No requiere instalación de dependencias ni servidor: es un sitio estático.
+Abre `index.html` en el navegador o usa la extensión Live Server de VS Code. No hay dependencias que instalar.
 
-## 🗺 Roadmap
+Para recibir los pedidos en otro número, cambia `NUMERO_WHATSAPP` al inicio de `app.js`.
 
-- [x] Carrito de compras con personalización de extras
-- [x] Pedido estructurado vía WhatsApp
-- [ ] Conversión a PWA (instalable sin pasar por tiendas)
-- [ ] Pagos en línea con Mercado Pago
-- [ ] Panel de administración de pedidos
+## 🛠 Tecnologías principales
+
+| Tecnología   | Uso                                |
+| ------------ | ---------------------------------- |
+| HTML5        | Estructura del sitio               |
+| CSS3         | Diseño adaptable, 3D y animaciones |
+| JavaScript   | Carrito, WhatsApp y movimiento     |
+| Figma        | Referencia de la estructura visual |
+| Git y GitHub | Control de versiones y publicación |
+
+## ⭐ Por qué es diferente
+
+- **Resuelve una venta real:** el pedido llega ordenado y listo para confirmar.
+- **Efecto inmersivo sin librerías:** toda la escena usa CSS y JavaScript puro.
+- **Marca propia:** el logo une la luna, un tazón y granos de avena.
+- **Reutiliza envases:** el precio Eco-Swap premia devolver los frascos.
 
 ## 🙏 Créditos
 
 Estructura visual inspirada en la plantilla **["Cafe Website"](https://www.figma.com/community/file/1506324037809688269)** de _Azizi Design_, disponible en Figma Community bajo licencia CC BY 4.0.
 
-## 📄 Licencia
+---
 
-Este proyecto es de uso personal/comercial propio. Puedes adaptar esta sección a una licencia [MIT](https://choosealicense.com/licenses/mit/) si más adelante quieres que el código sea reutilizable por otros.
-
-## 👤 Autor
-
-**Jonathan Lopez**
-Desarrollado como parte de mi formación en desarrollo web.
+Desarrollado por **Jonathan Lopez** · Proyecto de uso comercial propio.

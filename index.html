@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Avenas Trasnochadas: avena preparada la noche anterior, con entrega en puntos medios entre gimnasios, a coordinar por WhatsApp. Pide tu individual o suscríbete a un plan semanal, quincenal o mensual."
+      content="La Trasnochada, avenas de una noche: avena preparada la noche anterior, con entrega en puntos medios entre gimnasios, a coordinar por WhatsApp. Pide tu individual o suscríbete a un plan semanal, quincenal o mensual."
     />
-    <title>Avenas Trasnochadas - Pedidos</title>
+    <title>La Trasnochada | Avenas de una noche</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,14 +17,19 @@
     />
 
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0f172a" />
   </head>
   <body>
     <!-- ===== NAVBAR ===== -->
     <nav class="navbar">
       <a href="#inicio" class="logo">
-        <span class="logo-icono">🥣</span>
-        Avenas Trasnochadas
+        <img
+          src="img/logo-la-trasnochada.svg"
+          alt="La Trasnochada, inicio"
+          class="logo-imagen"
+        />
       </a>
 
       <div class="nav-derecha">
@@ -54,8 +59,11 @@
 
     <!-- ===== HERO ===== -->
     <header class="hero-cafe" id="inicio">
+      <!-- Las estrellas se generan en app.js -->
+      <div class="hero-estrellas" id="heroEstrellas" aria-hidden="true"></div>
+
       <div class="hero-texto">
-        <span class="subtitulo-destacado">Nutrición premium</span>
+        <span class="subtitulo-destacado">Avenas de una noche</span>
         <h1>Avena que <em>rinde</em>, no que sobra</h1>
         <p class="hero-parrafo">
           Preparamos tu avena la noche anterior con fruta fresca y toppings
@@ -86,6 +94,7 @@
 
       <div class="hero-imagen" id="heroEscena">
         <div class="hero-glow"></div>
+        <div class="hero-luna" id="heroLuna"></div>
         <div class="hero-sombra"></div>
 
         <!-- data-profundidad: mientras más alto, más se mueve la pieza -->
@@ -109,12 +118,12 @@
         />
 
         <img
-          src="img/frasco-moka.webp"
-          alt="Frasco de avena Despertador Moka con chocolate y granos de café"
+          src="img/frasco-etiqueta.webp"
+          alt="Frasco de avena Despertador Moka con la etiqueta de La Trasnochada"
           class="frasco-hero"
           id="frascoHero"
-          width="731"
-          height="1208"
+          width="907"
+          height="1500"
         />
 
         <img
@@ -829,8 +838,11 @@
     <footer id="contacto" class="footer-cafe">
       <div class="footer-col">
         <a href="#inicio" class="logo">
-          <span class="logo-icono">🥣</span>
-          Avenas Trasnochadas
+          <img
+            src="img/logo-la-trasnochada.svg"
+            alt="La Trasnochada, inicio"
+            class="logo-imagen"
+          />
         </a>
         <p>Avena preparada la noche anterior, fresca cada mañana.</p>
       </div>

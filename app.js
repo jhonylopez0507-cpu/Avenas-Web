@@ -164,7 +164,7 @@ function renderCarrito() {
 }
 
 function construirMensajePedido() {
-  let mensaje = "¡Hola! Quiero pedir lo siguiente:\n\n";
+  let mensaje = "¡Hola, La Trasnochada! Quiero pedir lo siguiente:\n\n";
   let total = 0;
 
   carrito.forEach((item) => {
@@ -262,6 +262,23 @@ const sinAnimacion = window.matchMedia(
 const heroSeccion = document.getElementById("inicio");
 const heroEscena = document.getElementById("heroEscena");
 const frascoHero = document.getElementById("frascoHero");
+const heroLuna = document.getElementById("heroLuna");
+const heroEstrellas = document.getElementById("heroEstrellas");
+
+// Cielo del inicio: 60 estrellas con posición, tamaño y ritmo al azar
+if (heroEstrellas) {
+  for (let i = 0; i < 60; i++) {
+    const estrella = document.createElement("span");
+    const tamano = 1 + Math.random() * 2;
+    estrella.className = "estrella";
+    estrella.style.left = `${Math.random() * 100}%`;
+    estrella.style.top = `${Math.random() * 100}%`;
+    estrella.style.width = `${tamano}px`;
+    estrella.style.height = `${tamano}px`;
+    estrella.style.animationDelay = `-${Math.random() * 6}s`;
+    heroEstrellas.appendChild(estrella);
+  }
+}
 
 if (heroEscena && frascoHero && !sinAnimacion) {
   const piezas = heroEscena.querySelectorAll(".pieza");
@@ -297,6 +314,11 @@ if (heroEscena && frascoHero && !sinAnimacion) {
       frascoHero.style.transform =
         `translate3d(${actual.x * 34}px, ${actual.y * 24 + flotar}px, 0) ` +
         `rotateY(${actual.x * 34 + girar}deg) rotateX(${actual.y * -18}deg) rotate(6deg)`;
+
+      // La luna está lejos: se mueve al revés que el frasco
+      if (heroLuna) {
+        heroLuna.style.transform = `translate3d(${actual.x * -34}px, ${actual.y * -26}px, 0)`;
+      }
 
       piezas.forEach((pieza, i) => {
         const profundidad = Number(pieza.dataset.profundidad);

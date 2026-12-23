@@ -96,8 +96,10 @@ h2 {
   font-size: 1.2rem;
 }
 
-.logo-icono {
-  font-size: 1.4rem;
+.logo-imagen {
+  display: block;
+  width: auto;
+  height: 46px;
 }
 
 .nav-links {
@@ -1099,4 +1101,141 @@ h2[id] {
     min-width: 0;
     flex-basis: 100%;
   }
+}
+
+/* 17. Escena nocturna del inicio: estrellas y luna llena */
+.hero-cafe {
+  position: relative;
+  isolation: isolate;
+  animation: none;
+  background: radial-gradient(
+    circle at 72% 48%,
+    #14694e 0%,
+    #0b3b2e 38%,
+    #071f1a 72%,
+    #0a1220 100%
+  );
+  border-bottom-color: var(--color-acento);
+}
+
+.hero-estrellas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.estrella {
+  position: absolute;
+  border-radius: 50%;
+  background: #fdf6e3;
+  animation: titilar 4s ease-in-out infinite alternate;
+}
+
+@keyframes titilar {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+.hero-luna {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 500px;
+  height: 500px;
+  margin: -260px 0 0 -250px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 38%, #fff3c9, #fbbf24 58%, #d98d12);
+  opacity: 0.95;
+  will-change: transform;
+}
+
+.hero-glow {
+  width: 860px;
+  height: 860px;
+  margin: -440px 0 0 -430px;
+  background: radial-gradient(
+    circle,
+    rgba(251, 191, 36, 0.5) 0%,
+    rgba(251, 191, 36, 0.36) 29%,
+    rgba(251, 191, 36, 0.12) 38%,
+    transparent 50%
+  );
+}
+
+.frasco-hero {
+  filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.4));
+}
+
+@media (max-width: 780px) {
+  .logo-imagen {
+    height: 38px;
+  }
+  .hero-cafe {
+    background: radial-gradient(
+      circle at 50% 74%,
+      #14694e 0%,
+      #0b3b2e 38%,
+      #071f1a 78%,
+      #0a1220 100%
+    );
+  }
+  .hero-luna {
+    width: 350px;
+    height: 350px;
+    margin: -182px 0 0 -175px;
+  }
+  .hero-glow {
+    width: 600px;
+    height: 600px;
+    margin: -307px 0 0 -300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estrella {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* 18. Celular: la etiqueta queda libre y el logo cabe junto al carrito */
+@media (max-width: 780px) {
+  .pieza-4 {
+    left: -3%;
+    top: 26%;
+  }
+  .pieza-5 {
+    left: -2%;
+    bottom: 4%;
+  }
+  .pieza-6 {
+    right: -2%;
+    bottom: 0;
+  }
+  .pieza-7 {
+    right: 0;
+    top: 16%;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+  .logo-imagen {
+    height: 34px;
+  }
+}
+
+/* 19. Logo del pie de página: se ajusta al ancho de su columna */
+.footer-cafe .logo-imagen {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
 }
