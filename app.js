@@ -117,6 +117,9 @@ function renderCarrito() {
   const totalEl = document.getElementById("carritoTotal");
   const contadorEl = document.getElementById("carritoContador");
 
+  // Si el carrito cambia, el aviso de error anterior ya no aplica
+  document.getElementById("carritoError").hidden = true;
+
   contadorEl.textContent = carrito.reduce(
     (suma, item) => suma + item.cantidad,
     0,
@@ -163,29 +166,41 @@ function renderCarrito() {
   totalEl.textContent = `$${total}`;
 }
 
+function totalCarrito() {
+  return carrito.reduce((suma, item) => suma + precioLineaItem(item), 0);
+}
+
+// Lista de productos en texto, para los mensajes de WhatsApp
+function detalleCarrito() {
+  return carrito
+    .map((item) => {
+      const extrasTexto = item.extras.length
+        ? ` (${item.extras.map((e) => e.nombre).join(" + ")})`
+        : "";
+      return `• ${item.cantidad}x ${item.nombre}${extrasTexto} - $${precioLineaItem(item)}\n`;
+    })
+    .join("");
+}
+
+const PREGUNTA_ENTREGA =
+  "Me gustaría coordinar un punto medio de entrega.\n" +
+  "Mi zona o gimnasio es: ";
+
 function construirMensajePedido() {
-  let mensaje = "¡Hola, La Trasnochada! Quiero pedir lo siguiente:\n\n";
-  let total = 0;
+  return (
+    "¡Hola, La Trasnochada! Quiero pedir lo siguiente:\n\n" +
+    `${detalleCarrito()}\nTotal: $${totalCarrito()} MXN\n\n` +
+    PREGUNTA_ENTREGA
+  );
+}
 
-  carrito.forEach((item) => {
-    const subtotal = precioLineaItem(item);
-    total += subtotal;
-    const extrasTexto = item.extras.length
-      ? ` (${item.extras.map((e) => e.nombre).join(" + ")})`
-      : "";
-    mensaje += `• ${item.cantidad}x ${item.nombre}${extrasTexto} - $${subtotal}\n`;
-  });
-
-  mensaje += `\nTotal: $${total} MXN\n\n`;
-  mensaje += "Me gustaría coordinar un punto medio de entrega.\n";
-  mensaje += "Mi zona o gimnasio es: ";
-  return mensaje;
+function enlaceWhatsApp(mensaje) {
+  return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
 
 function enviarPedidoPorWhatsApp() {
   if (carrito.length === 0) return;
-  const mensaje = encodeURIComponent(construirMensajePedido());
-  window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${mensaje}`, "_blank");
+  window.open(enlaceWhatsApp(construirMensajePedido()), "_blank");
 }
 
 // --- ABRIR / CERRAR CARRITO ---
@@ -215,6 +230,219 @@ document
 
 // Pinta el carrito guardado (si el cliente recarga la página)
 renderCarrito();
+
+// --- PAGO EN LÍNEA (Mercado Pago) ---
+// El cobro lo prepara functions/api/pago.js, que corre en Cloudflare.
+// Donde no existe (Live Server, GitHub Pages) el botón queda oculto
+// y la tienda sigue vendiendo por WhatsApp.
+const RUTA_PAGO = "api/pago";
+const CLAVE_PAGO = "laTrasnochadaPago";
+const btnPagar = document.getElementById("btnPagar");
+const carritoNota = document.getElementById("carritoNota");
+const carritoError = document.getElementById("carritoError");
+const avisoPago = document.getElementById("avisoPago");
+const TEXTO_BTN_PAGAR = btnPagar.textContent;
+
+// Guarda el último pedido enviado a pagar, para reconocerlo al regresar
+function leerPago() {
+  try {
+    return JSON.parse(localStorage.getItem(CLAVE_PAGO));
+  } catch (error) {
+    return null;
+  }
+}
+
+function guardarPago(pago) {
+  try {
+    if (pago) localStorage.setItem(CLAVE_PAGO, JSON.stringify(pago));
+    else localStorage.removeItem(CLAVE_PAGO);
+  } catch (error) {
+    // Sin almacenamiento, el aviso solo muestra el número de pedido
+  }
+}
+
+function mostrarErrorPago(mensaje) {
+  carritoError.textContent = mensaje;
+  carritoError.hidden = !mensaje;
+}
+
+function restaurarBotonPagar() {
+  btnPagar.disabled = false;
+  btnPagar.textContent = TEXTO_BTN_PAGAR;
+}
+
+// Muestra el botón solo si el servidor de pago está listo
+async function activarPago() {
+  try {
+    const respuesta = await fetch(RUTA_PAGO);
+    const { activo } = await respuesta.json();
+    btnPagar.hidden = !activo;
+    carritoNota.hidden = !activo;
+  } catch (error) {
+    // Aquí no hay servidor de pago: queda el pedido por WhatsApp
+  }
+}
+
+async function pagarPedido() {
+  mostrarErrorPago("");
+  if (carrito.length === 0) {
+    mostrarErrorPago("Agrega al menos una avena o un plan.");
+    return;
+  }
+
+  btnPagar.disabled = true;
+  btnPagar.textContent = "Abriendo Mercado Pago…";
+
+  // El servidor vuelve a calcular el total con sus propios precios
+  const total = totalCarrito();
+  const articulos = carrito.map((item) => ({
+    nombre: item.nombre,
+    extras: item.extras.map((extra) => extra.nombre),
+    cantidad: item.cantidad,
+  }));
+
+  try {
+    const respuesta = await fetch(RUTA_PAGO, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ articulos, total }),
+    });
+    const datos = await respuesta.json();
+    if (!respuesta.ok) {
+      mostrarErrorPago(datos.error);
+      restaurarBotonPagar();
+      return;
+    }
+
+    guardarPago({ pedido: datos.pedido, detalle: detalleCarrito(), total });
+    window.location.assign(datos.url);
+  } catch (error) {
+    mostrarErrorPago(
+      "No hay conexión. Intenta de nuevo o manda tu pedido por WhatsApp.",
+    );
+    restaurarBotonPagar();
+  }
+}
+
+// --- AL VOLVER DE MERCADO PAGO ---
+const ESTADOS_PAGO = {
+  approved: "aprobado",
+  pending: "pendiente",
+  in_process: "pendiente",
+  authorized: "pendiente",
+  rejected: "rechazado",
+  cancelled: "rechazado",
+};
+
+const AVISOS_PAGO = {
+  aprobado: {
+    titulo: "¡Pago recibido!",
+    texto: "Falta un paso: dinos por WhatsApp dónde quieres recibir tu pedido.",
+    boton: "Acordar entrega por WhatsApp",
+    saludo: "Ya pagué con Mercado Pago el pedido",
+  },
+  pendiente: {
+    titulo: "Tu pago está en proceso",
+    texto:
+      "Preparamos tu pedido cuando Mercado Pago confirme el pago. Mientras, dinos por WhatsApp dónde quieres recibirlo.",
+    boton: "Acordar entrega por WhatsApp",
+    saludo: "Mi pago en Mercado Pago está en proceso. Es el pedido",
+  },
+  rechazado: {
+    titulo: "El pago no pasó",
+    texto:
+      "Tu carrito sigue aquí. Intenta con otra forma de pago o manda tu pedido por WhatsApp.",
+    boton: "Enviar pedido por WhatsApp",
+  },
+};
+
+function construirMensajePago(pago) {
+  let mensaje = `¡Hola, La Trasnochada! ${AVISOS_PAGO[pago.estado].saludo} ${pago.pedido}.\n\n`;
+  if (pago.detalle) {
+    mensaje += `${pago.detalle}\nTotal: $${pago.total} MXN\n`;
+  }
+  if (pago.operacion) {
+    mensaje += `Número de operación: ${pago.operacion}\n`;
+  }
+  return `${mensaje}\n${PREGUNTA_ENTREGA}`;
+}
+
+function mostrarAvisoPago(pago) {
+  const aviso = AVISOS_PAGO[pago.estado];
+  const rechazado = pago.estado === "rechazado";
+  const pedido = document.getElementById("avisoPagoPedido");
+  const enlace = document.getElementById("avisoPagoWhatsApp");
+
+  document.getElementById("avisoPagoTitulo").textContent = aviso.titulo;
+  document.getElementById("avisoPagoTexto").textContent = aviso.texto;
+  document.getElementById("avisoPagoCerrar").textContent = rechazado
+    ? "Volver al carrito"
+    : "Cerrar";
+  pedido.textContent = `Pedido ${pago.pedido}`;
+  pedido.hidden = rechazado;
+  enlace.textContent = aviso.boton;
+  enlace.href = enlaceWhatsApp(
+    rechazado && carrito.length
+      ? construirMensajePedido()
+      : rechazado
+        ? "¡Hola, La Trasnochada! Quiero hacer un pedido."
+        : construirMensajePago(pago),
+  );
+
+  avisoPago.dataset.estado = pago.estado;
+  avisoPago.showModal();
+}
+
+function revisarRegresoDePago() {
+  const datos = new URLSearchParams(window.location.search);
+  const pedido = datos.get("external_reference") ?? "";
+  const guardado = leerPago();
+
+  if (!/^LT-\d{4}-[A-Z0-9]{4}$/.test(pedido)) {
+    // Ya pagó, pero todavía no nos escribe: se lo recordamos
+    if (AVISOS_PAGO[guardado?.estado]) mostrarAvisoPago(guardado);
+    return;
+  }
+
+  // Se limpia la dirección para no repetir el aviso al recargar
+  window.history.replaceState(null, "", window.location.pathname);
+
+  const estado = ESTADOS_PAGO[datos.get("status")];
+  const esMismoPedido = guardado?.pedido === pedido;
+
+  if (estado === "aprobado" || estado === "pendiente") {
+    const operacion = datos.get("payment_id") ?? "";
+    const pago = {
+      ...(esMismoPedido ? guardado : { pedido }),
+      estado,
+      operacion: /^\d+$/.test(operacion) ? operacion : "",
+    };
+    guardarPago(pago);
+    if (esMismoPedido) vaciarCarrito();
+    mostrarAvisoPago(pago);
+    return;
+  }
+
+  // Rechazado o cerrado sin pagar: el carrito se queda como estaba
+  guardarPago(null);
+  if (estado === "rechazado") mostrarAvisoPago({ estado, pedido });
+  else abrirCarrito();
+}
+
+btnPagar.addEventListener("click", pagarPedido);
+
+document.getElementById("avisoPagoWhatsApp").addEventListener("click", () => {
+  guardarPago(null); // ya nos escribió, no hace falta recordárselo
+  avisoPago.close();
+});
+
+document.getElementById("avisoPagoCerrar").addEventListener("click", () => {
+  avisoPago.close();
+  if (avisoPago.dataset.estado === "rechazado") abrirCarrito();
+});
+
+// Si regresa con la flecha "atrás", el botón vuelve a servir
+window.addEventListener("pageshow", restaurarBotonPagar);
 
 // --- MENÚ MÓVIL (hamburguesa) ---
 const navToggle = document.getElementById("navToggle");
@@ -345,3 +573,7 @@ if (heroEscena && frascoHero && !sinAnimacion) {
 
   requestAnimationFrame(animarEscena);
 }
+
+// --- INICIO DEL PAGO EN LÍNEA ---
+activarPago();
+revisarRegresoDePago();

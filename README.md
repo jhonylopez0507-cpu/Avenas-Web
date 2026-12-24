@@ -9,7 +9,7 @@
 
 ## 📖 Descripción del proyecto
 
-La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anterior, pensado para personas que entrenan. El cliente elige sus sabores o un plan, agrega proteína o creatina y envía su pedido completo por WhatsApp, donde se coordina la entrega en un punto medio entre gimnasios.
+La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anterior, pensado para personas que entrenan. El cliente elige sus sabores o un plan, agrega proteína o creatina y paga en línea con Mercado Pago o envía su pedido por WhatsApp. La entrega se coordina por WhatsApp, en un punto medio entre gimnasios.
 
 ![Vista principal](./screenshots/hero.png)
 ![Menú](./screenshots/menu.png)
@@ -22,6 +22,7 @@ La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anter
 - **Planes semanal, quincenal y mensual**, con 6 avenas por semana.
 - **Precio Eco-Swap** para quien renueva y devuelve sus frascos limpios.
 - **Carrito lateral** con extras, cantidades y total.
+- **Pago en línea con Mercado Pago**, con el total exacto del carrito.
 - **Pedido por WhatsApp** con el detalle ya escrito.
 
 ## ⚙️ Características técnicas
@@ -31,6 +32,9 @@ La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anter
 - Aparición de tarjetas al hacer scroll con `IntersectionObserver`.
 - Carrito guardado en `localStorage`, para no perderlo al recargar.
 - Mensaje de WhatsApp codificado con `encodeURIComponent`.
+- Función en el servidor (`functions/api/pago.js`) que vuelve a calcular el total con sus propios precios. Alterarlos en el navegador no cambia lo que se cobra.
+- La llave de Mercado Pago se guarda como secreto en Cloudflare, nunca en el código.
+- Si el pago en línea no está activo, el botón se oculta y la tienda sigue vendiendo por WhatsApp.
 - Respeta la preferencia del sistema de reducir el movimiento.
 
 ## 🧩 Cómo se hizo
@@ -39,13 +43,15 @@ La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anter
 2. Se maquetó con Flexbox y Grid, primero la estructura y después los estilos.
 3. Se programó el carrito y el mensaje de WhatsApp con JavaScript puro.
 4. Se diseñaron el logo, la etiqueta y la escena del inicio.
-5. Se probó en computadora y celular, y se publicó en GitHub Pages.
+5. Se conectó el carrito con Mercado Pago por medio de una función en Cloudflare.
+6. Se probó en computadora y celular, y se preparó para publicarse en Cloudflare Pages.
 
 ```
 Avenas-Web/
 ├── index.html      # Estructura y contenido
 ├── style.css       # Estilos y animaciones
-├── app.js          # Carrito, WhatsApp y efecto inmersivo
+├── app.js          # Carrito, WhatsApp, pago y efecto inmersivo
+├── functions/      # Pago con Mercado Pago (corre en Cloudflare)
 ├── favicon.ico     # Ícono de la pestaña
 ├── favicon.svg     # Ícono en vector
 ├── img/            # Logo y fotografías
@@ -59,23 +65,42 @@ git clone git@github.com:jhonylopez0507-cpu/Avenas-Web.git
 cd Avenas-Web
 ```
 
-Abre `index.html` en el navegador o usa la extensión Live Server de VS Code. No hay dependencias que instalar.
+Abre `index.html` en el navegador o usa la extensión Live Server de VS Code. No hay dependencias que instalar. El botón de pago solo aparece en Cloudflare, con la llave configurada.
 
-Para recibir los pedidos en otro número, cambia `NUMERO_WHATSAPP` al inicio de `app.js`.
+**Cambiar el número de WhatsApp:** edita `NUMERO_WHATSAPP` en `app.js`, `WHATSAPP` en `functions/api/pago.js` y el enlace del pie de página en `index.html`.
+
+**Cambiar un precio o agregar un sabor:** hazlo en `index.html` (lo que ve el cliente) y en `functions/api/pago.js` (lo que se cobra). Si no coinciden, el pago se detiene y no se cobra nada.
+
+**Publicar en Cloudflare Pages**
+
+1. En Cloudflare, entra a _Workers & Pages_ y elige _Create application_.
+2. Al final de la página, en la parte de Pages, elige _Get started_ y luego _Import an existing Git repository_.
+3. Selecciona este repositorio y _Begin setup_. Rama `main`, sin framework, _Build command_ `exit 0` y la carpeta de salida vacía.
+4. Elige _Save and Deploy_. Desde ahí, cada `git push` publica los cambios.
+
+**Activar el pago en línea**
+
+1. En Mercado Pago Developers, crea una aplicación y copia su _Access Token_ de producción.
+2. En Cloudflare, abre el proyecto, entra a _Settings_ → _Variables and Secrets_ → _Add_, escribe el nombre `MP_ACCESS_TOKEN`, pega la llave, cífrala con _Encrypt_ y guarda.
+3. Vuelve a publicar el proyecto (_Deployments_ → _Retry deployment_, o con un `git push`). El botón "Pagar con Mercado Pago" aparece solo en el carrito.
+
+**Importante:** antes de preparar un pedido, confirma el pago en tu cuenta de Mercado Pago. El mensaje de WhatsApp lo escribe el cliente y no es un comprobante.
 
 ## 🛠 Tecnologías principales
 
-| Tecnología   | Uso                                |
-| ------------ | ---------------------------------- |
-| HTML5        | Estructura del sitio               |
-| CSS3         | Diseño adaptable, 3D y animaciones |
-| JavaScript   | Carrito, WhatsApp y movimiento     |
-| Figma        | Referencia de la estructura visual |
-| Git y GitHub | Control de versiones y publicación |
+| Tecnología       | Uso                                  |
+| ---------------- | ------------------------------------ |
+| HTML5            | Estructura del sitio                 |
+| CSS3             | Diseño adaptable, 3D y animaciones   |
+| JavaScript       | Carrito, WhatsApp, pago y movimiento |
+| Mercado Pago     | Cobro en línea (Checkout Pro)        |
+| Cloudflare Pages | Publicación y función de pago        |
+| Figma            | Referencia de la estructura visual   |
+| Git y GitHub     | Control de versiones                 |
 
 ## ⭐ Por qué es diferente
 
-- **Resuelve una venta real:** el pedido llega ordenado y listo para confirmar.
+- **Resuelve una venta real:** el cliente paga en línea y el pedido llega ordenado, listo para entregar.
 - **Efecto inmersivo sin librerías:** toda la escena usa CSS y JavaScript puro.
 - **Marca propia:** el logo une la luna, un tazón y granos de avena.
 - **Reutiliza envases:** el precio Eco-Swap premia devolver los frascos.

@@ -16,7 +16,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=4" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0f172a" />
@@ -566,7 +566,7 @@
 
           <article class="tarjeta">
             <img
-              src="img/PiñaColada1.jpeg"
+              src="img/PinaColada1.jpeg"
               alt="Avena Piña Colada"
               class="img-producto"
               loading="lazy"
@@ -678,7 +678,7 @@
           </div>
           <div class="plan-imagen">
             <img
-              src="img/PiñaColada1.jpeg"
+              src="img/PinaColada1.jpeg"
               alt="Frascos de avena listos para entrega"
             />
           </div>
@@ -908,12 +908,39 @@
           <span id="carritoTotal">$0</span>
         </div>
         <button class="btn-vaciar" id="btnVaciar">Vaciar carrito</button>
+        <!-- El pago en línea aparece solo cuando está activo en Cloudflare -->
+        <button class="btn-pagar" id="btnPagar" hidden>
+          Pagar con Mercado Pago
+        </button>
         <button class="btn-enviar-pedido" id="btnEnviarPedido">
           Enviar pedido por WhatsApp
         </button>
+        <p class="carrito-nota" id="carritoNota" hidden>
+          Un solo pago con tarjeta, transferencia o efectivo. Después acordamos
+          tu entrega por WhatsApp.
+        </p>
+        <p class="carrito-error" id="carritoError" role="alert" hidden></p>
       </div>
     </aside>
 
-    <script src="app.js?v=3"></script>
+    <!-- ===== AVISO AL VOLVER DE MERCADO PAGO ===== -->
+    <dialog class="aviso-pago" id="avisoPago" aria-labelledby="avisoPagoTitulo">
+      <h3 id="avisoPagoTitulo">¡Pago recibido!</h3>
+      <p class="aviso-pago-pedido" id="avisoPagoPedido"></p>
+      <p id="avisoPagoTexto"></p>
+      <a
+        class="aviso-pago-whatsapp"
+        id="avisoPagoWhatsApp"
+        href="https://wa.me/525643852908"
+        target="_blank"
+        rel="noopener"
+        >Acordar entrega por WhatsApp</a
+      >
+      <button type="button" class="aviso-pago-cerrar" id="avisoPagoCerrar">
+        Cerrar
+      </button>
+    </dialog>
+
+    <script src="app.js?v=4"></script>
   </body>
 </html>

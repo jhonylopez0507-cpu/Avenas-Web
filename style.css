@@ -1260,3 +1260,93 @@ h2[id] {
     gap: 0.9rem;
   }
 }
+
+/* 21. Pago en línea: botón del carrito y aviso al volver de Mercado Pago */
+.btn-pagar {
+  width: 100%;
+  background: var(--color-acento);
+  color: #0f172a;
+  margin-bottom: 0.6rem;
+}
+
+.btn-pagar:hover {
+  background: #f59e0b;
+}
+
+.btn-pagar:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.carrito-nota {
+  margin-top: 0.8rem;
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.carrito-error {
+  margin-top: 0.8rem;
+  color: #fca5a5;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.aviso-pago {
+  margin: auto;
+  width: min(420px, calc(100% - 2rem));
+  padding: 2rem 1.5rem 1.2rem;
+  background: #0f172a;
+  color: var(--color-texto);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  text-align: center;
+}
+
+.aviso-pago::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.aviso-pago h3 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+
+.aviso-pago p {
+  color: var(--color-texto-suave);
+}
+
+.aviso-pago .aviso-pago-pedido {
+  color: var(--color-acento);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.aviso-pago-whatsapp {
+  display: block;
+  margin-top: 1.4rem;
+  padding: 0.9rem 1rem;
+  background: var(--color-primario);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.aviso-pago-whatsapp:hover {
+  background: #15803d;
+}
+
+.aviso-pago-cerrar {
+  margin-top: 0.5rem;
+  background: transparent;
+  color: var(--color-texto-suave);
+  text-decoration: underline;
+}
+
+.aviso-pago-cerrar:hover {
+  background: transparent;
+  color: #ffffff;
+}
