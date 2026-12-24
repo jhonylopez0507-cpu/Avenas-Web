@@ -1,0 +1,16 @@
+# Lo que no se publica en la página (mismo formato que .gitignore)
+.git
+.vscode
+.wrangler
+node_modules
+.env*
+.dev.vars*
+functions
+screenshots
+servidor.js
+wrangler.jsonc
+README.md
+.assetsignore
+.editorconfig
+.gitignore
+.prettierignore

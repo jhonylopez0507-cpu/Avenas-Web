@@ -1,0 +1,18 @@
+// Configuración de Cloudflare: qué se publica y qué archivo atiende el pago
+{
+  "name": "la-trasnochada",
+  "main": "servidor.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+
+  // Los archivos de la página están en la raíz.
+  // Lo que no debe publicarse está en .assetsignore
+  "assets": {
+    "directory": "./"
+  },
+
+  // Guarda los registros, para saber por qué falló un pago
+  "observability": {
+    "enabled": true
+  }
+}

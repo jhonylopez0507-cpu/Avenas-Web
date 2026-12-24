@@ -44,7 +44,7 @@ La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anter
 3. Se programó el carrito y el mensaje de WhatsApp con JavaScript puro.
 4. Se diseñaron el logo, la etiqueta y la escena del inicio.
 5. Se conectó el carrito con Mercado Pago por medio de una función en Cloudflare.
-6. Se probó en computadora y celular, y se preparó para publicarse en Cloudflare Pages.
+6. Se probó en computadora y celular, y se preparó para publicarse en Cloudflare.
 
 ```
 Avenas-Web/
@@ -52,6 +52,9 @@ Avenas-Web/
 ├── style.css       # Estilos y animaciones
 ├── app.js          # Carrito, WhatsApp, pago y efecto inmersivo
 ├── functions/      # Pago con Mercado Pago (corre en Cloudflare)
+├── servidor.js     # Entrada del servidor en Cloudflare
+├── wrangler.jsonc  # Configuración de Cloudflare
+├── .assetsignore   # Lo que no se publica en la página
 ├── favicon.ico     # Ícono de la pestaña
 ├── favicon.svg     # Ícono en vector
 ├── img/            # Logo y fotografías
@@ -71,32 +74,31 @@ Abre `index.html` en el navegador o usa la extensión Live Server de VS Code. No
 
 **Cambiar un precio o agregar un sabor:** hazlo en `index.html` (lo que ve el cliente) y en `functions/api/pago.js` (lo que se cobra). Si no coinciden, el pago se detiene y no se cobra nada.
 
-**Publicar en Cloudflare Pages**
+**Publicar en Cloudflare**
 
-1. En Cloudflare, entra a _Workers & Pages_ y elige _Create application_.
-2. Al final de la página, en la parte de Pages, elige _Get started_ y luego _Import an existing Git repository_.
-3. Selecciona este repositorio y _Begin setup_. Rama `main`, sin framework, _Build command_ `exit 0` y la carpeta de salida vacía.
-4. Elige _Save and Deploy_. Desde ahí, cada `git push` publica los cambios.
+1. En Cloudflare, entra a _Workers y Pages_ → _Crear aplicación_ → _Desde repositorio Git_ y conecta GitHub.
+2. Selecciona este repositorio y ponle el nombre `la-trasnochada`, el mismo que está en `wrangler.jsonc`.
+3. Publica. Desde ahí, cada `git push` actualiza la página.
 
 **Activar el pago en línea**
 
 1. En Mercado Pago Developers, crea una aplicación y copia su _Access Token_ de producción.
-2. En Cloudflare, abre el proyecto, entra a _Settings_ → _Variables and Secrets_ → _Add_, escribe el nombre `MP_ACCESS_TOKEN`, pega la llave, cífrala con _Encrypt_ y guarda.
-3. Vuelve a publicar el proyecto (_Deployments_ → _Retry deployment_, o con un `git push`). El botón "Pagar con Mercado Pago" aparece solo en el carrito.
+2. En Cloudflare, abre el proyecto y entra a _Settings_ → _Variables and Secrets_ → _Add_. Elige el tipo _Secret_, escribe el nombre `MP_ACCESS_TOKEN`, pega la llave y presiona _Deploy_.
+3. El botón "Pagar con Mercado Pago" aparece solo en el carrito.
 
 **Importante:** antes de preparar un pedido, confirma el pago en tu cuenta de Mercado Pago. El mensaje de WhatsApp lo escribe el cliente y no es un comprobante.
 
 ## 🛠 Tecnologías principales
 
-| Tecnología       | Uso                                  |
-| ---------------- | ------------------------------------ |
-| HTML5            | Estructura del sitio                 |
-| CSS3             | Diseño adaptable, 3D y animaciones   |
-| JavaScript       | Carrito, WhatsApp, pago y movimiento |
-| Mercado Pago     | Cobro en línea (Checkout Pro)        |
-| Cloudflare Pages | Publicación y función de pago        |
-| Figma            | Referencia de la estructura visual   |
-| Git y GitHub     | Control de versiones                 |
+| Tecnología   | Uso                                  |
+| ------------ | ------------------------------------ |
+| HTML5        | Estructura del sitio                 |
+| CSS3         | Diseño adaptable, 3D y animaciones   |
+| JavaScript   | Carrito, WhatsApp, pago y movimiento |
+| Mercado Pago | Cobro en línea (Checkout Pro)        |
+| Cloudflare   | Publicación y servidor de pago       |
+| Figma        | Referencia de la estructura visual   |
+| Git y GitHub | Control de versiones                 |
 
 ## ⭐ Por qué es diferente
 
