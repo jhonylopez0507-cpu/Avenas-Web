@@ -5,7 +5,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Status](https://img.shields.io/badge/status-en%20desarrollo-yellow)
 
-🔗 **[Ver proyecto en vivo](https://jhonylopez0507-cpu.github.io/Avenas-Web/)**
+🔗 **[Ver proyecto en vivo](https://la-trasnochada.jhony-lopez0507.workers.dev/)**
 
 ## 📖 Descripción del proyecto
 
