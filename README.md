@@ -17,18 +17,21 @@ La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anter
 
 ## 🔎 Qué encontrarás aquí
 
-- **Inicio inmersivo:** un frasco que flota frente a la luna y se inclina con el mouse.
+- **Inicio inmersivo:** un frasco en 3D hecho con la foto real, que flota frente a la luna y se gira con el dedo o con el mouse.
 - **Menú de 10 sabores** en tres categorías: clásicas, postres y refrescantes.
 - **Planes semanal, quincenal y mensual**, con 6 avenas por semana.
 - **Precio Eco-Swap** para quien renueva y devuelve sus frascos limpios.
 - **Carrito lateral** con extras, cantidades y total.
 - **Pago en línea con Mercado Pago**, con el total exacto del carrito.
 - **Pedido por WhatsApp** con el detalle ya escrito.
+- **Avisos claros antes de pagar:** alérgenos de cada sabor, cancelaciones y reembolsos, y aviso de privacidad.
 
 ## ⚙️ Características técnicas
 
 - HTML semántico y diseño adaptable a celular, tableta y computadora.
-- Animación de profundidad con `requestAnimationFrame` y transformaciones 3D de CSS.
+- Frasco en 3D con WebGL2 y sin librerías: la foto se proyecta sobre la forma del frasco, y cada chocolate y cada grano es una pieza con su propia profundidad.
+- Si el navegador no puede con 3D, o el cliente activó el ahorro de datos, se queda la imagen fija.
+- Escena de profundidad con `requestAnimationFrame`: solo se dibuja mientras está en pantalla.
 - Aparición de tarjetas al hacer scroll con `IntersectionObserver`.
 - Carrito guardado en `localStorage`, para no perderlo al recargar.
 - Mensaje de WhatsApp codificado con `encodeURIComponent`.
@@ -44,20 +47,24 @@ La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anter
 3. Se programó el carrito y el mensaje de WhatsApp con JavaScript puro.
 4. Se diseñaron el logo, la etiqueta y la escena del inicio.
 5. Se conectó el carrito con Mercado Pago por medio de una función en Cloudflare.
-6. Se probó en computadora y celular, y se preparó para publicarse en Cloudflare.
+6. Se convirtió la foto del frasco en un modelo 3D que se puede girar.
+7. Se redactaron los avisos de alérgenos, cancelaciones y privacidad.
+8. Se probó en computadora y celular, y se preparó para publicarse en Cloudflare.
 
 ```
 Avenas-Web/
 ├── index.html      # Estructura y contenido
+├── avisos.html     # Alérgenos, cancelaciones y privacidad
 ├── style.css       # Estilos y animaciones
 ├── app.js          # Carrito, WhatsApp, pago y efecto inmersivo
+├── frasco3d.js     # Dibuja el frasco en 3D
 ├── functions/      # Pago con Mercado Pago (corre en Cloudflare)
 ├── servidor.js     # Entrada del servidor en Cloudflare
 ├── wrangler.jsonc  # Configuración de Cloudflare
 ├── .assetsignore   # Lo que no se publica en la página
 ├── favicon.ico     # Ícono de la pestaña
 ├── favicon.svg     # Ícono en vector
-├── img/            # Logo y fotografías
+├── img/            # Logo, fotografías y piezas del frasco (img/3d)
 └── screenshots/    # Capturas de este README
 ```
 
@@ -68,11 +75,13 @@ git clone git@github.com:jhonylopez0507-cpu/Avenas-Web.git
 cd Avenas-Web
 ```
 
-Abre `index.html` en el navegador o usa la extensión Live Server de VS Code. No hay dependencias que instalar. El botón de pago solo aparece en Cloudflare, con la llave configurada.
+Usa la extensión Live Server de VS Code. No hay dependencias que instalar. Si abres `index.html` directo desde la carpeta, verás la imagen fija en lugar del frasco en 3D. El botón de pago solo aparece en Cloudflare, con la llave configurada.
 
 **Cambiar el número de WhatsApp:** edita `NUMERO_WHATSAPP` en `app.js`, `WHATSAPP` en `functions/api/pago.js` y el enlace del pie de página en `index.html`.
 
 **Cambiar un precio o agregar un sabor:** hazlo en `index.html` (lo que ve el cliente) y en `functions/api/pago.js` (lo que se cobra). Si no coinciden, el pago se detiene y no se cobra nada.
+
+**Cambiar una receta o una regla:** actualiza `avisos.html`, también la fecha del final. Si cambia un ingrediente, revisa la tabla de alérgenos.
 
 **Publicar en Cloudflare**
 
@@ -93,7 +102,8 @@ Abre `index.html` en el navegador o usa la extensión Live Server de VS Code. No
 | Tecnología   | Uso                                  |
 | ------------ | ------------------------------------ |
 | HTML5        | Estructura del sitio                 |
-| CSS3         | Diseño adaptable, 3D y animaciones   |
+| CSS3         | Diseño adaptable y animaciones       |
+| WebGL2       | Frasco en 3D                         |
 | JavaScript   | Carrito, WhatsApp, pago y movimiento |
 | Mercado Pago | Cobro en línea (Checkout Pro)        |
 | Cloudflare   | Publicación y servidor de pago       |
@@ -103,7 +113,7 @@ Abre `index.html` en el navegador o usa la extensión Live Server de VS Code. No
 ## ⭐ Por qué es diferente
 
 - **Resuelve una venta real:** el cliente paga en línea y el pedido llega ordenado, listo para entregar.
-- **Efecto inmersivo sin librerías:** toda la escena usa CSS y JavaScript puro.
+- **3D sin librerías:** el frasco y toda la escena usan WebGL, CSS y JavaScript puro.
 - **Marca propia:** el logo une la luna, un tazón y granos de avena.
 - **Reutiliza envases:** el precio Eco-Swap premia devolver los frascos.
 

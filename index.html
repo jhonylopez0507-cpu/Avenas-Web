@@ -31,7 +31,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0f172a" />
@@ -132,14 +132,16 @@
           data-profundidad="16"
         />
 
-        <img
-          src="img/frasco-etiqueta.webp"
-          alt="Frasco de avena Despertador Moka con la etiqueta de La Trasnochada"
-          class="frasco-hero"
-          id="frascoHero"
-          width="907"
-          height="1500"
-        />
+        <!-- La imagen se ve mientras carga el 3D, o si el navegador no puede -->
+        <div class="frasco-hero" id="frascoHero">
+          <img
+            src="img/frasco-etiqueta.webp"
+            alt="Frasco de avena Despertador Moka con la etiqueta de La Trasnochada"
+            width="907"
+            height="1500"
+            draggable="false"
+          />
+        </div>
 
         <img
           src="img/grano-cafe.webp"
@@ -165,6 +167,8 @@
           class="pieza pieza-7"
           data-profundidad="40"
         />
+
+        <p class="hero-pista" aria-hidden="true">Arrástralo para girarlo</p>
       </div>
     </header>
 
@@ -242,6 +246,10 @@
           loading="lazy"
         />
         <span class="subtitulo-destacado centrado">Nuestro menú</span>
+        <p class="nota-alergenos">
+          ¿Tienes alguna alergia? Antes de pedir, revisa
+          <a href="avisos.html#alergenos">qué lleva cada sabor</a>.
+        </p>
         <h2 id="clasicas" class="titulo-categoria">Clásicas</h2>
         <div class="grid-productos">
           <article class="tarjeta">
@@ -690,6 +698,10 @@
               Promo en extras: en cualquier plan pagas la proteína o creatina de
               5 avenas por cada 6.
             </p>
+            <p class="plan-nota">
+              Cada plan se paga una sola vez: no se renueva ni se cobra solo.
+              <a href="avisos.html#cancelaciones">Cómo cancelar</a>
+            </p>
           </div>
           <div class="plan-imagen">
             <img
@@ -897,6 +909,12 @@
           <img src="img/MatchaFresa1.jpeg" alt="" loading="lazy" />
         </div>
       </div>
+
+      <nav class="footer-avisos" aria-label="Avisos">
+        <a href="avisos.html#alergenos">Alérgenos</a>
+        <a href="avisos.html#cancelaciones">Cancelaciones y reembolsos</a>
+        <a href="avisos.html#privacidad">Aviso de privacidad</a>
+      </nav>
     </footer>
 
     <!-- ===== CARRITO ===== -->
@@ -935,6 +953,20 @@
           tu entrega por WhatsApp.
         </p>
         <p class="carrito-error" id="carritoError" role="alert" hidden></p>
+        <p class="carrito-avisos">
+          Usamos tus datos solo para preparar, cobrar y entregar tu pedido. Al
+          pedir aceptas las
+          <a href="avisos.html#cancelaciones" target="_blank"
+            >reglas de cancelación</a
+          >
+          y el
+          <a href="avisos.html#privacidad" target="_blank"
+            >aviso de privacidad</a
+          >. ¿Alergias?
+          <a href="avisos.html#alergenos" target="_blank"
+            >Revisa qué lleva cada sabor</a
+          >.
+        </p>
       </div>
     </aside>
 
@@ -956,6 +988,7 @@
       </button>
     </dialog>
 
-    <script src="app.js?v=4"></script>
+    <script src="frasco3d.js?v=5"></script>
+    <script src="app.js?v=5"></script>
   </body>
 </html>

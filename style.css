@@ -955,7 +955,7 @@ h2[id] {
 
 .frasco-hero {
   position: relative;
-  width: auto;
+  width: 296px;
   height: 490px;
   transform: rotate(6deg);
   will-change: transform;
@@ -1057,6 +1057,7 @@ h2[id] {
     min-height: 440px;
   }
   .frasco-hero {
+    width: 230px;
     height: 380px;
   }
   .hero-glow {
@@ -1349,4 +1350,285 @@ h2[id] {
 .aviso-pago-cerrar:hover {
   background: transparent;
   color: #ffffff;
+}
+
+/* 22. Frasco en 3D: el lienzo va encima de la imagen fija */
+.hero-imagen {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.frasco-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.frasco-3d {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.en-3d {
+  cursor: grab;
+}
+
+.en-3d:active {
+  cursor: grabbing;
+}
+
+.en-3d .frasco-hero {
+  filter: none;
+}
+
+.en-3d .frasco-3d {
+  opacity: 1;
+}
+
+/* La imagen se quita cuando el 3D ya la cubrió */
+.en-3d .frasco-hero img {
+  opacity: 0;
+  transition: opacity 0s 0.3s;
+}
+
+.hero-pista {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  color: #fdf6e3;
+  font-size: 0.9rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+.en-3d .hero-pista {
+  opacity: 0.9;
+}
+
+.ya-giro .hero-pista {
+  opacity: 0;
+}
+
+/* 23. Enlaces a los avisos: menú, planes, carrito y pie de página */
+.nota-alergenos {
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+
+.nota-alergenos a,
+.plan-nota a,
+.carrito-avisos a {
+  color: inherit;
+}
+
+.nota-alergenos a:hover,
+.plan-nota a:hover,
+.carrito-avisos a:hover {
+  color: #ffffff;
+}
+
+.carrito-avisos {
+  margin-top: 0.8rem;
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.footer-avisos {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-avisos a {
+  padding: 0.4rem 0;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+.footer-avisos a:hover {
+  color: #ffffff;
+}
+
+/* 24. Página de avisos (avisos.html) */
+.pagina-avisos {
+  background: radial-gradient(
+      ellipse 900px 700px at 50% 0,
+      #14694e 0%,
+      #0b3b2e 45%,
+      transparent 100%
+    )
+    no-repeat #071f1a;
+}
+
+.avisos-volver {
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.avisos {
+  max-width: 760px;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.avisos h1 {
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 0.8rem;
+}
+
+.avisos h2 {
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  text-shadow: none;
+}
+
+.avisos h3 {
+  margin: 1.8rem 0 0.5rem;
+  color: var(--color-acento);
+  font-size: 1.2rem;
+}
+
+.avisos p,
+.avisos li,
+.avisos dd,
+.avisos td {
+  color: var(--color-texto-suave);
+}
+
+.avisos p + p,
+.avisos ul + p,
+.avisos table + p {
+  margin-top: 1rem;
+}
+
+.avisos p + ul {
+  margin-top: 0.6rem;
+}
+
+.avisos strong {
+  color: #ffffff;
+}
+
+.avisos p a,
+.avisos li a {
+  color: #fde68a;
+}
+
+.avisos ul {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.2rem;
+}
+
+.avisos section {
+  margin: 0;
+  padding: 2.8rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.avisos-indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.6rem 0;
+}
+
+.avisos-indice a {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.avisos-indice a:hover {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.avisos-negocio {
+  margin-bottom: 2.4rem;
+  font-size: 0.95rem;
+}
+
+.avisos-alerta {
+  padding: 1rem 1.2rem;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  border-radius: 12px;
+}
+
+.tabla-alergenos {
+  width: 100%;
+  margin-top: 1.2rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-alergenos th,
+.tabla-alergenos td {
+  padding: 0.7rem 0.8rem 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  vertical-align: top;
+}
+
+.tabla-alergenos thead th {
+  color: var(--color-acento);
+}
+
+.tabla-alergenos tbody th {
+  width: 38%;
+  font-weight: 600;
+}
+
+.avisos-reglas {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 1.2rem 2rem;
+  margin-top: 1.6rem;
+}
+
+.avisos-reglas dt {
+  font-weight: 700;
+}
+
+.avisos-pie {
+  padding-top: 2.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+}
+
+.avisos-pie .btn-hero-cafe {
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 780px) {
+  .avisos {
+    padding-top: 2rem;
+  }
+  .tabla-alergenos {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .avisos-reglas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+  .avisos-reglas dd + dt {
+    margin-top: 1rem;
+  }
 }

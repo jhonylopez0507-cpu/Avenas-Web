@@ -508,9 +508,126 @@ if (heroEstrellas) {
   }
 }
 
+// --- FRASCO EN 3D (se gira con el dedo o con el mouse) ---
+// Lo dibuja frasco3d.js con la foto real. Se carga cuando la página ya abrió;
+// mientras tanto, o si el navegador no puede con 3D, se ve la imagen fija.
+const GIRO_MAXIMO = 38; // en grados: la foto solo muestra el frente
+const INCLINACION_MAXIMA = 6;
+const frasco = {
+  modelo: null,
+  cargando: true,
+  inicio: 0,
+  intentos: 0,
+  giro: 0,
+  inclinacion: 0,
+};
+const dedo = {
+  id: null,
+  x: 0,
+  y: 0,
+  giroInicial: 0,
+  giro: 0,
+  inclinacion: 0,
+  fuerza: 0,
+};
+
+// Se acerca al tope poco a poco, sin frenar de golpe
+function conTope(valor, tope) {
+  return tope * Math.tanh(valor / tope);
+}
+
+async function cargarFrasco3D() {
+  // Si el cliente activó el ahorro de datos, se queda la imagen
+  if (!navigator.connection?.saveData) {
+    try {
+      frasco.modelo = await montarFrasco3D(
+        frascoHero,
+        "img/3d/",
+        perderFrasco3D,
+      );
+      frasco.modelo.pintar(0, 0);
+      heroEscena.classList.add("en-3d");
+    } catch (error) {
+      // Sin 3D la página funciona igual, con la imagen fija
+    }
+  }
+  frasco.cargando = false;
+  frasco.inicio = performance.now() / 1000;
+}
+
+// El navegador puede apagar el 3D para ahorrar memoria: regresa la imagen
+// y se intenta cargar otra vez
+function perderFrasco3D() {
+  frasco.modelo = null;
+  heroEscena.classList.remove("en-3d");
+  frasco.intentos += 1;
+  if (frasco.intentos < 3) setTimeout(cargarFrasco3D, 1500);
+}
+
+// El frasco gira solo y sigue al mouse. Cuando lo arrastras te obedece,
+// y al soltarlo regresa poco a poco a su vaivén.
+function girarFrasco(t, segundos, cursor) {
+  const tocando = dedo.id !== null;
+  const rapidez = tocando ? 18 : 1.6;
+  dedo.fuerza +=
+    ((tocando ? 1 : 0) - dedo.fuerza) * (1 - Math.exp(-segundos * rapidez));
+
+  const arranque = Math.min(1, (t - frasco.inicio) / 1.5);
+  const giroSolo = Math.sin(t * 0.62) * 21 * arranque + cursor.x * 40;
+  const inclinacionSola = Math.sin(t * 0.41) * 1.8 * arranque - cursor.y * 7;
+
+  frasco.giro = conTope(
+    giroSolo * (1 - dedo.fuerza) + dedo.giro * dedo.fuerza,
+    GIRO_MAXIMO,
+  );
+  frasco.inclinacion =
+    inclinacionSola * (1 - dedo.fuerza) + dedo.inclinacion * dedo.fuerza;
+}
+
+if (heroEscena && frascoHero) {
+  heroEscena.addEventListener("pointerdown", (evento) => {
+    if (!frasco.modelo || dedo.id !== null) return;
+    dedo.id = evento.pointerId;
+    dedo.x = evento.clientX;
+    dedo.y = evento.clientY;
+    dedo.giroInicial = frasco.giro;
+    dedo.giro = frasco.giro;
+    dedo.inclinacion = frasco.inclinacion;
+    heroEscena.setPointerCapture(evento.pointerId);
+  });
+
+  heroEscena.addEventListener("pointermove", (evento) => {
+    if (evento.pointerId !== dedo.id) return;
+    const recorrido = evento.clientX - dedo.x;
+    dedo.giro = conTope(dedo.giroInicial + recorrido * 0.24, GIRO_MAXIMO);
+    dedo.inclinacion = conTope(
+      (evento.clientY - dedo.y) * -0.05,
+      INCLINACION_MAXIMA,
+    );
+    // Ya descubrió que gira: la pista no hace falta
+    if (Math.abs(recorrido) > 24) heroEscena.classList.add("ya-giro");
+
+    // Con el movimiento reducido solo se mueve mientras lo arrastras
+    if (sinAnimacion && frasco.modelo) {
+      frasco.giro = dedo.giro;
+      frasco.inclinacion = dedo.inclinacion;
+      frasco.modelo.pintar(frasco.giro, frasco.inclinacion);
+    }
+  });
+
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((nombre) => {
+    heroEscena.addEventListener(nombre, (evento) => {
+      if (evento.pointerId === dedo.id) dedo.id = null;
+    });
+  });
+
+  window.addEventListener("load", cargarFrasco3D);
+}
+
 if (heroEscena && frascoHero && !sinAnimacion) {
   const piezas = heroEscena.querySelectorAll(".pieza");
   const decoraciones = document.querySelectorAll(".deco");
+  let anterior = 0;
 
   // Posición del cursor de -0.5 a 0.5. "actual" persigue a "destino"
   // poco a poco, y por eso el movimiento se siente suave.
@@ -529,29 +646,49 @@ if (heroEscena && frascoHero && !sinAnimacion) {
     destino.y = 0;
   });
 
+  // Hacia dónde mira el frasco en este cuadro
+  function posturaDelFrasco(t, segundos) {
+    if (frasco.modelo) {
+      girarFrasco(t, segundos, actual);
+      frasco.modelo.pintar(frasco.giro, frasco.inclinacion);
+      return `rotate(${6 - frasco.giro * 0.06}deg)`;
+    }
+    if (frasco.cargando) return "rotate(6deg)";
+
+    // Sin 3D, la imagen se ladea un poco para dar profundidad
+    const arranque = Math.min(1, (t - frasco.inicio) / 1.5);
+    const girar = Math.sin(t * 0.7) * 7 * arranque;
+    return (
+      `rotateY(${actual.x * 34 + girar}deg) ` +
+      `rotateX(${actual.y * -18}deg) rotate(6deg)`
+    );
+  }
+
   function animarEscena(tiempo) {
     const t = tiempo / 1000;
+    const segundos = Math.min(0.05, t - anterior);
+    anterior = t;
     actual.x += (destino.x - actual.x) * 0.07;
     actual.y += (destino.y - actual.y) * 0.07;
 
     // El hero solo se anima mientras está en pantalla
     if (window.scrollY < heroSeccion.offsetTop + heroSeccion.offsetHeight) {
-      const flotar = Math.sin(t * 1.1) * 12;
-      const girar = Math.sin(t * 0.7) * 7;
-
-      frascoHero.style.transform =
-        `translate3d(${actual.x * 34}px, ${actual.y * 24 + flotar}px, 0) ` +
-        `rotateY(${actual.x * 34 + girar}deg) rotateX(${actual.y * -18}deg) rotate(6deg)`;
+      const flotar = Math.sin(t * 1.1) * 10;
+      const postura = posturaDelFrasco(t, segundos);
+      frascoHero.style.transform = `translate3d(${actual.x * 26}px, ${actual.y * 18 + flotar}px, 0) ${postura}`;
 
       // La luna está lejos: se mueve al revés que el frasco
       if (heroLuna) {
-        heroLuna.style.transform = `translate3d(${actual.x * -34}px, ${actual.y * -26}px, 0)`;
+        const x = actual.x * -34 - frasco.giro * 0.25;
+        heroLuna.style.transform = `translate3d(${x}px, ${actual.y * -26}px, 0)`;
       }
 
       piezas.forEach((pieza, i) => {
         const profundidad = Number(pieza.dataset.profundidad);
         const x =
-          actual.x * -profundidad * 1.6 + Math.cos(t * 0.6 + i * 1.7) * 8;
+          actual.x * -profundidad * 1.6 +
+          frasco.giro * profundidad * 0.022 +
+          Math.cos(t * 0.6 + i * 1.7) * 8;
         const y =
           actual.y * -profundidad * 1.6 +
           Math.sin(t * 0.9 + i * 2.1) * 14 -
