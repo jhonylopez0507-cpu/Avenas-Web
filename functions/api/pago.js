@@ -9,9 +9,9 @@
    La llave de Mercado Pago NUNCA va aquí ni en GitHub. Se guarda
    en Cloudflare como secreto, con el nombre MP_ACCESS_TOKEN.
 
-   IMPORTANTE: si cambias un precio o agregas un sabor en index.html,
-   hazlo también aquí. Si no coinciden, el pago se detiene y no se
-   cobra nada.
+   IMPORTANTE: si cambias un precio, un sabor o un punto de entrega en
+   index.html, hazlo también aquí. Si no coinciden, el pago se detiene
+   y no se cobra nada.
    ========================================================= */
 
 // --- PRECIOS ---
@@ -30,6 +30,12 @@ const SABORES = [
   "Piña Colada",
   "Matcha Fresa",
 ];
+
+// Pack Prueba: tres sabores a elegir, uno por persona
+const PACK = "Pack Prueba (3 frascos)";
+const PRECIO_PACK = 189;
+const EXTRAS_PACK = { Proteína: 75, Creatina: 45 };
+const SABORES_POR_PACK = 3;
 
 const EXTRAS_SEMANAL = { Proteína: 125, Creatina: 75 };
 const EXTRAS_QUINCENAL = { Proteína: 250, Creatina: 150 };
@@ -52,6 +58,31 @@ const PLANES = {
     extras: EXTRAS_MENSUAL,
   },
 };
+
+// --- ENTREGAS ---
+// Iguales a las opciones del carrito en index.html
+const PUNTOS = [
+  "Afuera de Smart Fit Tepozán",
+  "Metro Los Reyes",
+  "Metro La Paz",
+  "Otro punto en Los Reyes La Paz",
+];
+const HORAS = [
+  "6:00 a 7:00 am",
+  "7:00 a 8:00 am",
+  "8:00 a 9:00 am",
+  "9:00 a 10:00 am",
+  "10:00 a 11:00 am",
+  "6:00 a 7:00 pm",
+  "7:00 a 8:00 pm",
+  "8:00 a 9:00 pm",
+  "9:00 a 10:00 pm",
+];
+const HORAS_DEL_SABADO = [
+  "8:00 a 9:00 am",
+  "9:00 a 10:00 am",
+  "10:00 a 11:00 am",
+];
 
 // --- AJUSTES ---
 const WHATSAPP = "56 4385 2908";
@@ -79,7 +110,58 @@ function buscarProducto(nombre) {
   if (SABORES.includes(nombre)) {
     return { precio: PRECIO_AVENA, extras: EXTRAS_AVENA };
   }
+  if (nombre === PACK) return { precio: PRECIO_PACK, extras: EXTRAS_PACK };
   return Object.hasOwn(PLANES, nombre) ? PLANES[nombre] : null;
+}
+
+// Los tres sabores del Pack Prueba, revisados contra el menú
+function leerSaboresDelPack(sabores) {
+  const lista = Array.isArray(sabores) ? sabores.map(String) : [];
+  if (
+    lista.length !== SABORES_POR_PACK ||
+    !lista.every((sabor) => SABORES.includes(sabor))
+  ) {
+    throw new ErrorDePedido("Vuelve a elegir los tres sabores de tu pack.");
+  }
+  return lista.join(", ");
+}
+
+// Confirma que sí podemos entregar ese día, a esa hora y en ese punto
+function revisarEntrega(entrega) {
+  const dia = String(entrega?.dia ?? "");
+  const punto = String(entrega?.punto ?? "");
+  const hora = String(entrega?.hora ?? "");
+
+  if (!PUNTOS.includes(punto) || !HORAS.includes(hora)) {
+    throw new ErrorDePedido(
+      "Elige el punto y la hora de entrega. Si estás fuera de Los Reyes La Paz, escríbenos por WhatsApp antes de pagar.",
+    );
+  }
+
+  // La fecha de hoy en el centro de México, que está en UTC-6 todo el año
+  const seisHoras = 6 * 60 * 60 * 1000;
+  const hoy = new Date(Date.now() - seisHoras).toISOString().slice(0, 10);
+  const fecha = new Date(`${dia}T12:00:00Z`);
+  const diaDeLaSemana = fecha.getUTCDay(); // 0 es domingo y 6 es sábado
+  const seEntrega =
+    /^\d{4}-\d{2}-\d{2}$/.test(dia) &&
+    dia > hoy &&
+    diaDeLaSemana > 0 &&
+    (diaDeLaSemana < 6 || HORAS_DEL_SABADO.includes(hora));
+
+  if (!seEntrega) {
+    throw new ErrorDePedido(
+      "Ese día u hora ya no está disponible. Recarga la página y elige de nuevo.",
+    );
+  }
+
+  const texto = fecha.toLocaleDateString("es-MX", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+  return `${texto.replace(",", "")}, ${hora}, ${punto}`;
 }
 
 // Calcula el pedido con los precios de este archivo.
@@ -95,6 +177,7 @@ function calcularPedido(articulos) {
   }
 
   let total = 0;
+  let packs = 0;
 
   const lineas = articulos.map((articulo) => {
     const nombre = String(articulo?.nombre ?? "");
@@ -130,10 +213,20 @@ function calcularPedido(articulos) {
     });
 
     total += precio * cantidad;
-    return `${cantidad}x ${[nombre, ...extras].join(" + ")}`;
+
+    let titulo = nombre;
+    if (nombre === PACK) {
+      packs += cantidad;
+      titulo = `${nombre}: ${leerSaboresDelPack(articulo.sabores)}`;
+    }
+    return `${cantidad}x ${[titulo, ...extras].join(" + ")}`;
   });
 
-  return { total, detalle: lineas.join(", ") };
+  if (packs > 1) {
+    throw new ErrorDePedido("El Pack Prueba es uno por persona.");
+  }
+
+  return { total, detalle: lineas.join("; ") };
 }
 
 // Ejemplo: LT-2412-K7Q9 (día, mes y cuatro caracteres al azar)
@@ -168,6 +261,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   let pedido;
+  let entrega;
   try {
     const datos = await request.json();
     pedido = calcularPedido(datos?.articulos);
@@ -177,6 +271,7 @@ export async function onRequestPost({ request, env }) {
         "Un precio cambió. Vacía tu carrito y agrega tus productos de nuevo.",
       );
     }
+    entrega = revisarEntrega(datos.entrega);
   } catch (error) {
     const mensaje =
       error instanceof ErrorDePedido
@@ -203,7 +298,7 @@ export async function onRequestPost({ request, env }) {
             {
               id: numero,
               // Este título lo ven el cliente y tú en Mercado Pago
-              title: `Pedido ${numero}: ${recortar(pedido.detalle, 170)} · Entrega por WhatsApp ${WHATSAPP}`,
+              title: `Pedido ${numero}: ${recortar(pedido.detalle, 110)} · Entrega: ${entrega} · WhatsApp ${WHATSAPP}`,
               description: recortar(pedido.detalle, 250),
               quantity: 1,
               currency_id: "MXN",
@@ -212,7 +307,7 @@ export async function onRequestPost({ request, env }) {
           ],
           external_reference: numero,
           statement_descriptor: NOMBRE_EN_ESTADO_DE_CUENTA,
-          metadata: { pedido: numero, detalle: pedido.detalle },
+          metadata: { pedido: numero, detalle: pedido.detalle, entrega },
           back_urls: { success: inicio, pending: inicio, failure: inicio },
           auto_return: "approved",
         }),

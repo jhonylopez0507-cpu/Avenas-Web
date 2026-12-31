@@ -1632,3 +1632,307 @@ h2[id] {
     margin-top: 1rem;
   }
 }
+
+/* 25. Pack Prueba: la primera compra, arriba del menú */
+.pack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1.5rem 2.5rem;
+  margin: 2rem 0;
+  padding: 2rem;
+  background: linear-gradient(135deg, #14694e, #0b3b2e 55%, #071f1a);
+  border: 2px solid var(--color-acento);
+  border-radius: 20px;
+  scroll-margin-top: 100px;
+}
+
+.pack h2 {
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
+  text-shadow: none;
+}
+
+.pack p {
+  color: var(--color-texto-suave);
+}
+
+.pack .pack-condicion {
+  margin-top: 0.4rem;
+  color: #fde68a;
+  font-size: 0.9rem;
+}
+
+.pack-sabores {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pack-sabor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+}
+
+.pack-sabor img {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border-radius: 14px;
+}
+
+.pack-cierre {
+  align-self: end;
+}
+
+.pack-cierre .extras {
+  gap: 0.6rem;
+}
+
+.pack-cierre .btn-plan {
+  width: 100%;
+}
+
+/* Listas del pack y del carrito. Con 16 px, el iPhone no acerca la página */
+.pack select,
+.carrito-entrega select {
+  width: 100%;
+  padding: 0.7rem 2.2rem 0.7rem 0.8rem;
+  background: #071f1a
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fbbf24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 0.8rem center / 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  color: #ffffff;
+  font: 600 1rem/1.3 var(--fuente-texto);
+  text-overflow: ellipsis;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.pack select:focus-visible,
+.carrito-entrega select:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+@media (min-width: 781px) {
+  .pack select {
+    padding-right: 1.8rem;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .pack {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem;
+  }
+  .pack-sabores {
+    grid-column: auto;
+    grid-row: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pack-sabor {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 0.2rem 0.9rem;
+    align-content: center;
+  }
+  .pack-sabor img {
+    grid-row: 1 / 3;
+    aspect-ratio: 1;
+    object-position: 50% 0;
+  }
+  .pack-sabor span {
+    align-self: end;
+  }
+}
+
+/* 26. Precio por avena en cada plan */
+.tarjeta-plan .plan-cantidad {
+  margin-bottom: 0.9rem;
+}
+
+.plan-unitario strong {
+  color: var(--color-acento);
+  font-family: var(--fuente-display);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.plan-eco {
+  margin: 0.2rem 0 1.2rem;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* 27. Entregas: puntos, horarios y el paisaje de Los Reyes La Paz */
+.tarjeta-feature a,
+.entregas a {
+  color: #fde68a;
+}
+
+.entregas {
+  overflow: hidden;
+  background: linear-gradient(180deg, #071f1a, #0f4a38 65%);
+  border-radius: 20px;
+}
+
+.entregas-contenido {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3.5rem;
+  padding: 3rem 3rem 0;
+}
+
+.entregas-inicio {
+  grid-column: 1 / -1;
+}
+
+.entregas h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  line-height: 1.15;
+  text-shadow: none;
+}
+
+.entregas h3 {
+  margin-bottom: 1rem;
+  color: var(--color-acento);
+  font-size: 1.3rem;
+}
+
+.entregas p,
+.entregas li,
+.entregas dd {
+  color: var(--color-texto-suave);
+}
+
+.entregas-pasos {
+  display: grid;
+  gap: 1.2rem;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.entregas-pasos li {
+  position: relative;
+  padding-left: 2.8rem;
+  counter-increment: paso;
+}
+
+.entregas-pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--color-acento);
+  font: 700 2.2rem/1 var(--fuente-display);
+}
+
+.entregas-pasos strong,
+.entregas-zonas dt {
+  display: block;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.entregas-zonas dd + dt {
+  margin-top: 1.2rem;
+}
+
+.entregas .entregas-nota {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.entregas-paisaje {
+  margin-top: 1rem;
+  padding-top: 2.5rem;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #2f6a45 24%,
+    #c08a22 46%,
+    var(--color-acento) 60%
+  );
+}
+
+.entregas-paisaje img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 780px) {
+  .entregas-contenido {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2rem 1.5rem 0;
+  }
+  .entregas-paisaje img {
+    height: 180px;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+}
+
+/* 28. Punto y hora de entrega dentro del carrito */
+.carrito-cuerpo {
+  flex: 1;
+  min-height: 0;
+  padding: 1rem 1.5rem;
+  overflow-y: auto;
+}
+
+.carrito-cuerpo .carrito-items {
+  padding: 0;
+  overflow: visible;
+}
+
+.carrito-entrega {
+  min-width: 0;
+  margin-top: 1.4rem;
+  border: none;
+}
+
+.carrito-entrega[hidden],
+.btn-vaciar[hidden] {
+  display: none;
+}
+
+.carrito-entrega legend {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.carrito-entrega label {
+  display: block;
+  margin: 0.7rem 0 0.3rem;
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+}
+
+.entrega-aviso {
+  font-size: 0.95rem;
+}
+
+.entrega-aviso.falta {
+  color: #fde68a;
+}
+
+.carrito-cuerpo .btn-vaciar {
+  margin: 1rem 0 0;
+  border: none;
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-decoration: underline;
+}

@@ -1,5 +1,16 @@
 const NUMERO_WHATSAPP = "525643852908";
 const CLAVE_CARRITO = "avenasTrasnochadasCarrito";
+const CLAVE_ENTREGA = "laTrasnochadaEntrega";
+const FUERA_DE_ZONA = "Fuera de Los Reyes La Paz";
+const OTRO_PUNTO = "Otro punto en Los Reyes La Paz";
+
+// Días de entrega: 1 es lunes y 6 es sábado
+const DIAS_DE_ENTREGA = [1, 2, 3, 4, 5, 6];
+const DIAS_DE_PLAN = [1, 4];
+// Lo que se pide desde esta hora se entrega un día después (20 = 8:00 pm)
+const HORA_LIMITE = 20;
+// Fechas sin entrega, por festivo o descanso. Se escriben año-mes-día.
+const SIN_ENTREGA = ["2027-01-01", "2027-01-02"];
 
 // --- ESTADO DEL CARRITO ---
 let carrito = cargarCarrito();
@@ -79,6 +90,31 @@ function agregarPlanAlCarrito(boton, nombrePlan, precioBase) {
   abrirCarrito();
 }
 
+// 3. Agregar el Pack Prueba (tres sabores a elegir, uno por persona)
+function agregarPackAlCarrito(boton, nombrePack, precioBase) {
+  const pack = boton.closest(".pack");
+  const listas = Array.from(pack.querySelectorAll("select"));
+
+  // Solo va un pack por pedido: si ya había uno, se cambia por este
+  carrito = carrito.filter((item) => item.tipo !== "pack");
+  carrito.push({
+    tipo: "pack",
+    nombre: nombrePack,
+    precioBase,
+    sabores: listas.map((lista) => lista.value),
+    extras: leerExtrasSeleccionados(pack),
+    cantidad: 1,
+  });
+
+  pack
+    .querySelectorAll('input[type="checkbox"]')
+    .forEach((c) => (c.checked = false));
+
+  guardarCarrito();
+  renderCarrito();
+  abrirCarrito();
+}
+
 function precioLineaItem(item) {
   const extrasTotal = item.extras.reduce(
     (suma, extra) => suma + extra.precio,
@@ -89,7 +125,7 @@ function precioLineaItem(item) {
 
 function cambiarCantidad(indice, delta) {
   const item = carrito[indice];
-  if (!item) return;
+  if (!item || (item.tipo === "pack" && delta > 0)) return;
 
   item.cantidad += delta;
   if (item.cantidad < 1) {
@@ -120,12 +156,17 @@ function renderCarrito() {
   // Si el carrito cambia, el aviso de error anterior ya no aplica
   document.getElementById("carritoError").hidden = true;
 
+  const vacio = carrito.length === 0;
+  entrega.hidden = vacio;
+  document.getElementById("btnVaciar").hidden = vacio;
+  mostrarEntrega();
+
   contadorEl.textContent = carrito.reduce(
     (suma, item) => suma + item.cantidad,
     0,
   );
 
-  if (carrito.length === 0) {
+  if (vacio) {
     contenedor.innerHTML =
       '<p class="carrito-vacio">Todavía no agregas nada.</p>';
     totalEl.textContent = "$0";
@@ -142,6 +183,11 @@ function renderCarrito() {
     const extrasTexto = item.extras.length
       ? item.extras.map((e) => e.nombre).join(" + ")
       : "Sin extras";
+    const saboresTexto = item.sabores ? `${item.sabores.join(", ")}. ` : "";
+    const botonMas =
+      item.tipo === "pack"
+        ? ""
+        : `<button type="button" onclick="cambiarCantidad(${indice}, 1)">+</button>`;
 
     const fila = document.createElement("div");
     fila.className = "carrito-item";
@@ -150,12 +196,12 @@ function renderCarrito() {
         <span>${item.nombre}</span>
         <span>$${subtotal}</span>
       </div>
-      <div class="carrito-item-extras">${extrasTexto}</div>
+      <div class="carrito-item-extras">${saboresTexto}${extrasTexto}</div>
       <div class="carrito-item-controles">
         <div class="carrito-cantidad">
           <button type="button" onclick="cambiarCantidad(${indice}, -1)">-</button>
           <span>${item.cantidad}</span>
-          <button type="button" onclick="cambiarCantidad(${indice}, 1)">+</button>
+          ${botonMas}
         </div>
         <button type="button" class="carrito-quitar" onclick="eliminarDelCarrito(${indice})">Quitar</button>
       </div>
@@ -174,23 +220,33 @@ function totalCarrito() {
 function detalleCarrito() {
   return carrito
     .map((item) => {
+      const saboresTexto = item.sabores ? `: ${item.sabores.join(", ")}` : "";
       const extrasTexto = item.extras.length
         ? ` (${item.extras.map((e) => e.nombre).join(" + ")})`
         : "";
-      return `• ${item.cantidad}x ${item.nombre}${extrasTexto} - $${precioLineaItem(item)}\n`;
+      return `• ${item.cantidad}x ${item.nombre}${saboresTexto}${extrasTexto} - $${precioLineaItem(item)}\n`;
     })
     .join("");
 }
 
-const PREGUNTA_ENTREGA =
-  "Me gustaría coordinar un punto medio de entrega.\n" +
-  "Mi zona o gimnasio es: ";
+// Cierra los mensajes de WhatsApp con el día, la hora y el punto que eligió
+function textoEntrega({ dia, punto, hora } = {}) {
+  if (punto === FUERA_DE_ZONA) {
+    return "Estoy fuera de Los Reyes La Paz. ¿Entregan en ";
+  }
+  if (!dia || !punto || !hora) {
+    return "Me gustaría acordar la entrega.\nPunto y hora: ";
+  }
+  const fecha = escribirDia(new Date(`${dia}T12:00`));
+  const cierre = punto === OTRO_PUNTO ? "¿Se puede en " : "¿Me confirmas?";
+  return `Entrega: ${fecha}, de ${hora}\nPunto: ${punto}\n${cierre}`;
+}
 
 function construirMensajePedido() {
   return (
     "¡Hola, La Trasnochada! Quiero pedir lo siguiente:\n\n" +
     `${detalleCarrito()}\nTotal: $${totalCarrito()} MXN\n\n` +
-    PREGUNTA_ENTREGA
+    textoEntrega(leerEntrega())
   );
 }
 
@@ -227,6 +283,132 @@ document.getElementById("btnVaciar").addEventListener("click", vaciarCarrito);
 document
   .getElementById("btnEnviarPedido")
   .addEventListener("click", enviarPedidoPorWhatsApp);
+
+// --- DÍA, PUNTO Y HORA DE ENTREGA ---
+// El día lo calcula la página. El punto y la hora se eligen en el carrito,
+// antes de pagar, y functions/api/pago.js los vuelve a revisar.
+const entrega = document.getElementById("carritoEntrega");
+const entregaPunto = document.getElementById("entregaPunto");
+const entregaHora = document.getElementById("entregaHora");
+const entregaAviso = document.getElementById("entregaAviso");
+
+function hayPlanEnCarrito() {
+  return carrito.some((item) => item.tipo === "plan");
+}
+
+// "2027-01-04"
+function fechaCorta(dia) {
+  const dosCifras = (numero) => String(numero).padStart(2, "0");
+  return `${dia.getFullYear()}-${dosCifras(dia.getMonth() + 1)}-${dosCifras(dia.getDate())}`;
+}
+
+// "lunes 4 de enero"
+function escribirDia(dia) {
+  const partes = { weekday: "long", day: "numeric", month: "long" };
+  return dia.toLocaleDateString("es-MX", partes).replace(",", "");
+}
+
+// Primer día en que podemos entregar lo que se pide en este momento
+function calcularDia() {
+  const ahora = new Date();
+  const dias = hayPlanEnCarrito() ? DIAS_DE_PLAN : DIAS_DE_ENTREGA;
+  const dia = new Date(ahora);
+
+  dia.setDate(dia.getDate() + (ahora.getHours() < HORA_LIMITE ? 1 : 2));
+  while (
+    !dias.includes(dia.getDay()) ||
+    SIN_ENTREGA.includes(fechaCorta(dia))
+  ) {
+    dia.setDate(dia.getDate() + 1);
+  }
+  return dia;
+}
+
+function leerEntrega() {
+  return {
+    dia: fechaCorta(calcularDia()),
+    punto: entregaPunto.value,
+    hora: entregaHora.value,
+  };
+}
+
+// Dice qué falta para poder entregar. Si todo está bien, devuelve ""
+function revisarEntrega() {
+  const { punto, hora } = leerEntrega();
+  if (!punto) return "Elige dónde te entregamos.";
+  if (punto === FUERA_DE_ZONA) {
+    return "Antes de pagar, mándanos tu pedido por WhatsApp y te decimos si llegamos.";
+  }
+  return hora ? "" : "Elige a qué hora pasas por tu pedido.";
+}
+
+function mostrarEntrega() {
+  const fuera = entregaPunto.value === FUERA_DE_ZONA;
+  const dia = calcularDia();
+  const esSabado = dia.getDay() === 6;
+
+  // Los sábados hay menos horas: las demás no se pueden elegir
+  [...entregaHora.options].forEach((opcion) => {
+    opcion.disabled =
+      esSabado && opcion.value !== "" && !("sabado" in opcion.dataset);
+  });
+  if (entregaHora.selectedOptions[0]?.disabled) entregaHora.selectedIndex = 0;
+
+  let aviso = `Tu pedido se entrega el ${escribirDia(dia)}.`;
+  if (esSabado) aviso += " Ese día entregamos de 8:00 a 11:00 am.";
+  if (hayPlanEnCarrito()) {
+    aviso = `Tu plan empieza el ${escribirDia(dia)}. Entregamos cada lunes y jueves.`;
+  }
+  entregaAviso.textContent = fuera ? revisarEntrega() : aviso;
+  entregaAviso.classList.toggle("falta", fuera);
+}
+
+function guardarEntrega() {
+  try {
+    localStorage.setItem(CLAVE_ENTREGA, JSON.stringify(leerEntrega()));
+  } catch (error) {
+    // Sin almacenamiento, solo los vuelve a elegir si recarga la página
+  }
+  mostrarErrorPago("");
+  mostrarEntrega();
+}
+
+// Si ya había elegido, se lo recordamos
+try {
+  const guardada = JSON.parse(localStorage.getItem(CLAVE_ENTREGA)) ?? {};
+  entregaPunto.value = guardada.punto ?? "";
+  entregaHora.value = guardada.hora ?? "";
+} catch (error) {
+  // Sin nada guardado, empieza en "Elige dónde"
+}
+if (!entregaPunto.value) entregaPunto.selectedIndex = 0;
+if (!entregaHora.value) entregaHora.selectedIndex = 0;
+
+entregaPunto.addEventListener("change", guardarEntrega);
+entregaHora.addEventListener("change", guardarEntrega);
+
+// --- PACK PRUEBA ---
+// Las listas se llenan con los sabores del menú, y cada foto sigue a su lista
+const saboresDelMenu = Array.from(
+  document.querySelectorAll("#sabores .tarjeta"),
+).map((tarjeta) => ({
+  nombre: tarjeta.querySelector("h3").textContent.trim(),
+  foto: tarjeta.querySelector("img").getAttribute("src"),
+}));
+
+document.querySelectorAll(".pack-sabor").forEach((espacio) => {
+  const lista = espacio.querySelector("select");
+  const foto = espacio.querySelector("img");
+  const ponerFoto = () => {
+    foto.src = saboresDelMenu[lista.selectedIndex].foto;
+  };
+
+  saboresDelMenu.forEach(({ nombre }) => lista.add(new Option(nombre)));
+  lista.value = lista.dataset.inicial;
+  if (!lista.value) lista.selectedIndex = 0; // ese sabor ya no está en el menú
+  lista.addEventListener("change", ponerFoto);
+  ponerFoto();
+});
 
 // Pinta el carrito guardado (si el cliente recarga la página)
 renderCarrito();
@@ -290,13 +472,34 @@ async function pagarPedido() {
     return;
   }
 
+  // Si dieron las 8:00 pm con el carrito abierto, el día de entrega cambia
+  const avisoAnterior = entregaAviso.textContent;
+  mostrarEntrega();
+  if (entregaAviso.textContent !== avisoAnterior) {
+    mostrarErrorPago("Cambió el día de tu entrega. Revísalo antes de pagar.");
+    entrega.scrollIntoView({ block: "nearest" });
+    return;
+  }
+
+  const problema = revisarEntrega();
+  if (problema) {
+    mostrarErrorPago(problema);
+    entrega.scrollIntoView({ block: "nearest" });
+    const falta =
+      entregaPunto.value && !entregaHora.value ? entregaHora : entregaPunto;
+    falta.focus({ preventScroll: true });
+    return;
+  }
+
   btnPagar.disabled = true;
   btnPagar.textContent = "Abriendo Mercado Pago…";
 
   // El servidor vuelve a calcular el total con sus propios precios
   const total = totalCarrito();
+  const datosEntrega = leerEntrega();
   const articulos = carrito.map((item) => ({
     nombre: item.nombre,
+    sabores: item.sabores,
     extras: item.extras.map((extra) => extra.nombre),
     cantidad: item.cantidad,
   }));
@@ -305,7 +508,7 @@ async function pagarPedido() {
     const respuesta = await fetch(RUTA_PAGO, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ articulos, total }),
+      body: JSON.stringify({ articulos, total, entrega: datosEntrega }),
     });
     const datos = await respuesta.json();
     if (!respuesta.ok) {
@@ -314,7 +517,12 @@ async function pagarPedido() {
       return;
     }
 
-    guardarPago({ pedido: datos.pedido, detalle: detalleCarrito(), total });
+    guardarPago({
+      pedido: datos.pedido,
+      detalle: detalleCarrito(),
+      total,
+      entrega: datosEntrega,
+    });
     window.location.assign(datos.url);
   } catch (error) {
     mostrarErrorPago(
@@ -337,15 +545,15 @@ const ESTADOS_PAGO = {
 const AVISOS_PAGO = {
   aprobado: {
     titulo: "¡Pago recibido!",
-    texto: "Falta un paso: dinos por WhatsApp dónde quieres recibir tu pedido.",
-    boton: "Acordar entrega por WhatsApp",
+    texto: "Falta un paso: avísanos por WhatsApp para confirmar tu entrega.",
+    boton: "Confirmar por WhatsApp",
     saludo: "Ya pagué con Mercado Pago el pedido",
   },
   pendiente: {
     titulo: "Tu pago está en proceso",
     texto:
-      "Preparamos tu pedido cuando Mercado Pago confirme el pago. Mientras, dinos por WhatsApp dónde quieres recibirlo.",
-    boton: "Acordar entrega por WhatsApp",
+      "Preparamos tu pedido cuando Mercado Pago confirme el pago. Mientras, avísanos por WhatsApp para apartar tu entrega.",
+    boton: "Confirmar por WhatsApp",
     saludo: "Mi pago en Mercado Pago está en proceso. Es el pedido",
   },
   rechazado: {
@@ -364,7 +572,7 @@ function construirMensajePago(pago) {
   if (pago.operacion) {
     mensaje += `Número de operación: ${pago.operacion}\n`;
   }
-  return `${mensaje}\n${PREGUNTA_ENTREGA}`;
+  return `${mensaje}\n${textoEntrega(pago.entrega)}`;
 }
 
 function mostrarAvisoPago(pago) {

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="La Trasnochada, avenas de una noche: avena preparada la noche anterior, con entrega en puntos medios entre gimnasios, a coordinar por WhatsApp. Pide tu individual o suscríbete a un plan semanal, quincenal o mensual."
+      content="Avenas preparadas la noche anterior, con proteína o creatina si quieres. Te las entregamos de lunes a sábado en Los Reyes La Paz. Prueba 3 por $189."
     />
-    <title>La Trasnochada | Avenas de una noche</title>
+    <title>La Trasnochada | Avenas de una noche en Los Reyes La Paz</title>
 
     <!-- La dirección vieja (GitHub Pages) no tiene pago: manda a la nueva -->
     <link
@@ -24,6 +24,81 @@
       }
     </script>
 
+    <!-- Lo que se ve al compartir el enlace en WhatsApp o Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="La Trasnochada" />
+    <meta property="og:title" content="La Trasnochada, avenas de una noche" />
+    <meta
+      property="og:description"
+      content="Preparadas la noche anterior, listas cuando tú llegas. Entregas en Los Reyes La Paz, de lunes a sábado."
+    />
+    <meta
+      property="og:url"
+      content="https://la-trasnochada.jhony-lopez0507.workers.dev/"
+    />
+    <meta
+      property="og:image"
+      content="https://la-trasnochada.jhony-lopez0507.workers.dev/img/compartir.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Datos del negocio para Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FoodEstablishment",
+        "name": "La Trasnochada",
+        "description": "Avenas preparadas la noche anterior, con entrega en Los Reyes La Paz, Estado de México.",
+        "url": "https://la-trasnochada.jhony-lopez0507.workers.dev/",
+        "image": "https://la-trasnochada.jhony-lopez0507.workers.dev/img/compartir.jpg",
+        "telephone": "+52 56 4385 2908",
+        "servesCuisine": "Avena",
+        "priceRange": "$75 a $1,500 MXN",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "La Paz",
+          "addressRegion": "Estado de México",
+          "addressCountry": "MX"
+        },
+        "areaServed": "Los Reyes La Paz, Estado de México",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "06:00",
+            "closes": "11:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "18:00",
+            "closes": "22:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "08:00",
+            "closes": "11:00"
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,7 +106,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=7" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0f172a" />
@@ -68,6 +143,7 @@
         <a href="#nosotros">Nosotros</a>
         <a href="#clasicas">Menú</a>
         <a href="#suscripciones">Suscripciones</a>
+        <a href="#entregas">Entregas</a>
         <a href="#contacto">Contacto</a>
       </div>
     </nav>
@@ -82,14 +158,14 @@
         <h1>Avena que <em>rinde</em>, no que sobra</h1>
         <p class="hero-parrafo">
           Preparamos tu avena la noche anterior con fruta fresca y toppings
-          reales. Coordinamos por WhatsApp un punto medio entre gimnasios, en la
-          zona que te quede mejor.
+          reales. Recógela al salir de entrenar en Plaza Tepozán, o en otro
+          punto de Los Reyes La Paz.
         </p>
         <div class="hero-botones">
-          <a href="#clasicas" class="btn-hero-cafe btn-hero-lleno"
-            >Pedir ahora</a
+          <a href="#pack" class="btn-hero-cafe btn-hero-lleno"
+            >Prueba 3 por $189</a
           >
-          <a href="#suscripciones" class="btn-hero-cafe">Ver planes</a>
+          <a href="#clasicas" class="btn-hero-cafe">Ver el menú</a>
         </div>
         <div class="hero-miniaturas">
           <a href="#sabor-moka" aria-label="Ver Despertador Moka"
@@ -186,7 +262,7 @@
             añadida de más.
           </p>
           <ul class="lista-check">
-            <li>Preparación diaria, nunca de más de 24 horas</li>
+            <li>Preparada la noche anterior a tu entrega</li>
             <li>Ingredientes frescos de temporada</li>
             <li>Frascos de vidrio reutilizables (Eco-Swap)</li>
           </ul>
@@ -209,9 +285,11 @@
           </article>
           <article class="tarjeta-feature">
             <span class="icono-feature">🏋️</span>
-            <h3>Entrega en un punto medio</h3>
+            <h3>Entrega al salir de entrenar</h3>
             <p>
-              Dinos tu zona o tu gimnasio y acordamos por WhatsApp dónde vernos.
+              En Plaza Tepozán, afuera de Smart Fit, o en otro punto de Los
+              Reyes La Paz.
+              <a href="#entregas">Ver horarios</a>
             </p>
           </article>
           <article class="tarjeta-feature">
@@ -250,6 +328,67 @@
           ¿Tienes alguna alergia? Antes de pedir, revisa
           <a href="avisos.html#alergenos">qué lleva cada sabor</a>.
         </p>
+
+        <!-- Pack Prueba: los sabores de las listas salen del menú (app.js) -->
+        <article class="pack" id="pack">
+          <div class="pack-texto">
+            <h2>¿Primera vez? Prueba 3 por $189</h2>
+            <p>
+              Escoge tres sabores y recíbelos juntos. Sueltas te costarían $225.
+            </p>
+            <p class="pack-condicion">
+              Una sola vez por persona, en tu primer pedido.
+            </p>
+          </div>
+
+          <div class="pack-sabores" id="packSabores">
+            <label class="pack-sabor">
+              <img src="img/Manzana1.jpeg" alt="" />
+              <span>Primer sabor</span>
+              <select data-inicial="Manzana Canela"></select>
+            </label>
+            <label class="pack-sabor">
+              <img src="img/FrutosRojos1.jpeg" alt="" />
+              <span>Segundo sabor</span>
+              <select data-inicial="Frutos Rojos"></select>
+            </label>
+            <label class="pack-sabor">
+              <img src="img/DespertadorMoka1.jpeg" alt="" />
+              <span>Tercer sabor</span>
+              <select data-inicial="Despertador Moka"></select>
+            </label>
+          </div>
+
+          <div class="pack-cierre">
+            <div class="extras">
+              <label
+                ><input
+                  type="checkbox"
+                  data-extra="Proteína"
+                  data-precio="75"
+                />
+                Proteína en las 3 (+$75)</label
+              >
+              <label
+                ><input
+                  type="checkbox"
+                  data-extra="Creatina"
+                  data-precio="45"
+                />
+                Creatina en las 3 (+$45)</label
+              >
+            </div>
+            <button
+              class="btn-plan"
+              onclick="
+                agregarPackAlCarrito(this, 'Pack Prueba (3 frascos)', 189)
+              "
+            >
+              Agregar pack · $189 MXN
+            </button>
+          </div>
+        </article>
+
         <h2 id="clasicas" class="titulo-categoria">Clásicas</h2>
         <div class="grid-productos">
           <article class="tarjeta">
@@ -690,9 +829,10 @@
             <span class="subtitulo-destacado">Suscripciones</span>
             <h2>Tu avena de lunes a sábado, sin pensarlo</h2>
             <p>
-              Elige tu plan y ten una avena para cada día, de lunes a sábado.
-              Entre más largo el plan, menos pagas por avena. Renueva con tus
-              frascos limpios y obtén precio Eco-Swap.
+              Elige tu plan y ten una avena para cada día, de lunes a sábado. Te
+              las llevamos en dos entregas por semana, lunes y jueves, para que
+              siempre estén frescas. Entre más largo el plan, menos pagas por
+              avena. Renueva con tus frascos limpios y obtén precio Eco-Swap.
             </p>
             <p class="plan-nota">
               Promo en extras: en cualquier plan pagas la proteína o creatina de
@@ -714,7 +854,9 @@
         <div class="grid-planes">
           <article class="tarjeta-plan">
             <h3>Semanal</h3>
-            <p class="plan-cantidad">6 avenas · 1 semana</p>
+            <p class="plan-cantidad">6 avenas · 1 semana · $420</p>
+            <p class="plan-unitario"><strong>$70</strong> por avena</p>
+            <p class="plan-eco">$63 si renuevas con tus frascos</p>
             <div class="extras">
               <label
                 ><input
@@ -762,7 +904,9 @@
           </article>
           <article class="tarjeta-plan">
             <h3>Quincenal</h3>
-            <p class="plan-cantidad">12 avenas · 2 semanas</p>
+            <p class="plan-cantidad">12 avenas · 2 semanas · $800</p>
+            <p class="plan-unitario"><strong>$66.67</strong> por avena</p>
+            <p class="plan-eco">$60 si renuevas con tus frascos</p>
             <div class="extras">
               <label
                 ><input
@@ -811,7 +955,9 @@
           <article class="tarjeta-plan destacado">
             <span class="plan-etiqueta">Más ahorro</span>
             <h3>Mensual</h3>
-            <p class="plan-cantidad">24 avenas · 4 semanas</p>
+            <p class="plan-cantidad">24 avenas · 4 semanas · $1,500</p>
+            <p class="plan-unitario"><strong>$62.50</strong> por avena</p>
+            <p class="plan-eco">$56.25 si renuevas con tus frascos</p>
             <div class="extras">
               <label
                 ><input
@@ -859,6 +1005,76 @@
           </article>
         </div>
       </section>
+
+      <!-- ===== ENTREGAS ===== -->
+      <!-- Si cambias puntos u horarios, cámbialos también en el carrito
+           (abajo), en el pie de página y en functions/api/pago.js -->
+      <section id="entregas" class="entregas">
+        <div class="entregas-contenido">
+          <div class="entregas-inicio">
+            <h2>Entregamos en Los Reyes La Paz</h2>
+            <p>Pídela hoy y recógela mañana, al salir de entrenar.</p>
+          </div>
+
+          <div class="entregas-bloque">
+            <h3>Cómo llega a ti</h3>
+            <ol class="entregas-pasos">
+              <li>
+                <strong>Pides antes de las 8:00 pm</strong>
+                Escoges dónde y a qué hora pasas por ella. Lo que pidas en
+                sábado o domingo te llega el lunes.
+              </li>
+              <li>
+                <strong>La preparamos esa noche</strong>
+                Reposa en frío hasta que te la entregamos.
+              </li>
+              <li>
+                <strong>La recibes al día siguiente</strong>
+                Te la damos con tu nombre o tu número de pedido.
+              </li>
+            </ol>
+          </div>
+
+          <div class="entregas-bloque">
+            <h3>Dónde y a qué hora</h3>
+            <dl class="entregas-zonas">
+              <dt>Afuera de Smart Fit Tepozán</dt>
+              <dd>
+                En Plaza Tepozán. De lunes a viernes, de 6:00 a 11:00 am y de
+                6:00 a 10:00 pm. Sábados, de 8:00 a 11:00 am.
+              </dd>
+              <dt>Otro punto en Los Reyes La Paz</dt>
+              <dd>
+                Metro Los Reyes, Metro La Paz u otro gimnasio. Lo acordamos por
+                WhatsApp.
+              </dd>
+              <dt>¿Estás en otra zona?</dt>
+              <dd>
+                <a
+                  href="https://wa.me/525643852908?text=Hola%2C%20quiero%20saber%20si%20entregan%20en%20mi%20zona%3A%20"
+                  target="_blank"
+                  rel="noopener"
+                  >Pregúntanos por WhatsApp</a
+                >
+                antes de pagar.
+              </dd>
+            </dl>
+            <p class="entregas-nota">
+              Smart Fit es solo una referencia para encontrarnos. No vende ni
+              patrocina nuestras avenas.
+            </p>
+          </div>
+        </div>
+        <div class="entregas-paisaje">
+          <img
+            src="img/zona-oriente.webp"
+            alt="El Iztaccíhuatl y el Popocatépetl vistos desde Los Reyes La Paz, con las primeras luces del día"
+            width="1800"
+            height="520"
+            loading="lazy"
+          />
+        </div>
+      </section>
     </main>
 
     <!-- ===== FOOTER ===== -->
@@ -876,9 +1092,7 @@
 
       <div class="footer-col">
         <h4>Contacto</h4>
-        <a href="https://wa.me/525643852908" target="_blank"
-          >📱 52 564 385 2908</a
-        >
+        <a href="https://wa.me/525643852908" target="_blank">📱 56 4385 2908</a>
         <!-- Cuando tengas correo, agrega esta línea: -->
         <!-- <a href="mailto:tu-correo@ejemplo.com">✉️ tu-correo@ejemplo.com</a> -->
       </div>
@@ -889,14 +1103,18 @@
         <a href="#nosotros">Nosotros</a>
         <a href="#clasicas">Menú</a>
         <a href="#suscripciones">Suscripciones</a>
+        <a href="#entregas">Entregas</a>
       </div>
 
       <div class="footer-col">
         <h4>Horario de entrega</h4>
-        <p>Lunes a sábado: 6:00 am – 11:00 pm</p>
         <p>
-          Punto de entrega: puntos medios entre gimnasios, a coordinar por
-          WhatsApp
+          Lunes a viernes, de 6:00 a 11:00 am y de 6:00 a 10:00 pm. Sábados, de
+          8:00 a 11:00 am.
+        </p>
+        <p>
+          En Plaza Tepozán, afuera de Smart Fit, y en otros puntos de Los Reyes
+          La Paz. Pide antes de las 8:00 pm para recibir al día siguiente.
         </p>
       </div>
 
@@ -931,8 +1149,47 @@
         </button>
       </div>
 
-      <div class="carrito-items" id="carritoItems">
-        <p class="carrito-vacio" id="carritoVacio">Todavía no agregas nada.</p>
+      <div class="carrito-cuerpo">
+        <div class="carrito-items" id="carritoItems">
+          <p class="carrito-vacio" id="carritoVacio">
+            Todavía no agregas nada.
+          </p>
+        </div>
+
+        <!-- El texto de cada opción debe ser igual al de functions/api/pago.js.
+             data-sabado: horas en que también hay entrega los sábados -->
+        <fieldset class="carrito-entrega" id="carritoEntrega" hidden>
+          <legend>¿Dónde y a qué hora?</legend>
+          <p class="entrega-aviso" id="entregaAviso" aria-live="polite"></p>
+          <label for="entregaPunto">Punto de entrega</label>
+          <select id="entregaPunto" aria-describedby="entregaAviso">
+            <option value="">Elige dónde</option>
+            <option>Afuera de Smart Fit Tepozán</option>
+            <option>Metro Los Reyes</option>
+            <option>Metro La Paz</option>
+            <option>Otro punto en Los Reyes La Paz</option>
+            <option>Fuera de Los Reyes La Paz</option>
+          </select>
+          <label for="entregaHora">Hora en que pasas</label>
+          <select id="entregaHora" aria-describedby="entregaAviso">
+            <option value="">Elige la hora</option>
+            <optgroup label="En la mañana">
+              <option>6:00 a 7:00 am</option>
+              <option>7:00 a 8:00 am</option>
+              <option data-sabado>8:00 a 9:00 am</option>
+              <option data-sabado>9:00 a 10:00 am</option>
+              <option data-sabado>10:00 a 11:00 am</option>
+            </optgroup>
+            <optgroup label="En la noche">
+              <option>6:00 a 7:00 pm</option>
+              <option>7:00 a 8:00 pm</option>
+              <option>8:00 a 9:00 pm</option>
+              <option>9:00 a 10:00 pm</option>
+            </optgroup>
+          </select>
+        </fieldset>
+
+        <button class="btn-vaciar" id="btnVaciar" hidden>Vaciar carrito</button>
       </div>
 
       <div class="carrito-footer">
@@ -940,7 +1197,6 @@
           <span>Total</span>
           <span id="carritoTotal">$0</span>
         </div>
-        <button class="btn-vaciar" id="btnVaciar">Vaciar carrito</button>
         <!-- El pago en línea aparece solo cuando está activo en Cloudflare -->
         <button class="btn-pagar" id="btnPagar" hidden>
           Pagar con Mercado Pago
@@ -949,8 +1205,7 @@
           Enviar pedido por WhatsApp
         </button>
         <p class="carrito-nota" id="carritoNota" hidden>
-          Un solo pago con tarjeta, transferencia o efectivo. Después acordamos
-          tu entrega por WhatsApp.
+          Un solo pago, con tarjeta, transferencia o efectivo.
         </p>
         <p class="carrito-error" id="carritoError" role="alert" hidden></p>
         <p class="carrito-avisos">
@@ -988,7 +1243,7 @@
       </button>
     </dialog>
 
-    <script src="frasco3d.js?v=5"></script>
-    <script src="app.js?v=5"></script>
+    <script src="frasco3d.js?v=7"></script>
+    <script src="app.js?v=7"></script>
   </body>
 </html>

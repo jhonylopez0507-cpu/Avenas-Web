@@ -9,7 +9,7 @@
 
 ## 📖 Descripción del proyecto
 
-La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anterior, pensado para personas que entrenan. El cliente elige sus sabores o un plan, agrega proteína o creatina y paga en línea con Mercado Pago o envía su pedido por WhatsApp. La entrega se coordina por WhatsApp, en un punto medio entre gimnasios.
+La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anterior, pensado para personas que entrenan. El cliente elige sus sabores, un Pack Prueba o un plan, agrega proteína o creatina, escoge dónde y a qué hora recogerla, y paga en línea con Mercado Pago o envía su pedido por WhatsApp. Las entregas son en Los Reyes La Paz, Estado de México, al salir de entrenar.
 
 ![Vista principal](./screenshots/hero.png)
 ![Menú](./screenshots/menu.png)
@@ -19,9 +19,11 @@ La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anter
 
 - **Inicio inmersivo:** un frasco en 3D hecho con la foto real, que flota frente a la luna y se gira con el dedo o con el mouse.
 - **Menú de 10 sabores** en tres categorías: clásicas, postres y refrescantes.
-- **Planes semanal, quincenal y mensual**, con 6 avenas por semana.
+- **Pack Prueba:** tres sabores a elegir para la primera compra, uno por persona.
+- **Planes semanal, quincenal y mensual**, con 6 avenas por semana en dos entregas y el precio por avena a la vista.
 - **Precio Eco-Swap** para quien renueva y devuelve sus frascos limpios.
-- **Carrito lateral** con extras, cantidades y total.
+- **Puntos y horarios de entrega** en Los Reyes La Paz. El carrito calcula solo el día en que se entrega cada pedido.
+- **Carrito lateral** con extras, cantidades, punto y hora de entrega, y total.
 - **Pago en línea con Mercado Pago**, con el total exacto del carrito.
 - **Pedido por WhatsApp** con el detalle ya escrito.
 - **Avisos claros antes de pagar:** alérgenos de cada sabor, cancelaciones y reembolsos, y aviso de privacidad.
@@ -36,7 +38,9 @@ La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anter
 - Carrito guardado en `localStorage`, para no perderlo al recargar.
 - Mensaje de WhatsApp codificado con `encodeURIComponent`.
 - Función en el servidor (`functions/api/pago.js`) que vuelve a calcular el total con sus propios precios. Alterarlos en el navegador no cambia lo que se cobra.
+- El servidor también revisa el punto de entrega, la hora y el límite del Pack Prueba. Si no se puede entregar, no se cobra.
 - La llave de Mercado Pago se guarda como secreto en Cloudflare, nunca en el código.
+- Datos estructurados (JSON-LD) con la zona y los horarios de entrega, e imagen propia al compartir el enlace.
 - Si el pago en línea no está activo, el botón se oculta y la tienda sigue vendiendo por WhatsApp.
 - Respeta la preferencia del sistema de reducir el movimiento.
 
@@ -50,6 +54,7 @@ La Trasnochada es el sitio web de un negocio de avenas preparadas la noche anter
 6. Se convirtió la foto del frasco en un modelo 3D que se puede girar.
 7. Se redactaron los avisos de alérgenos, cancelaciones y privacidad.
 8. Se probó en computadora y celular, y se preparó para publicarse en Cloudflare.
+9. Se revisó el plan de negocio y se agregaron los puntos de entrega, el Pack Prueba y el precio por avena.
 
 ```
 Avenas-Web/
@@ -64,7 +69,7 @@ Avenas-Web/
 ├── .assetsignore   # Lo que no se publica en la página
 ├── favicon.ico     # Ícono de la pestaña
 ├── favicon.svg     # Ícono en vector
-├── img/            # Logo, fotografías y piezas del frasco (img/3d)
+├── img/            # Logo, fotografías, paisaje y piezas del frasco (img/3d)
 └── screenshots/    # Capturas de este README
 ```
 
@@ -80,6 +85,10 @@ Usa la extensión Live Server de VS Code. No hay dependencias que instalar. Si a
 **Cambiar el número de WhatsApp:** edita `NUMERO_WHATSAPP` en `app.js`, `WHATSAPP` en `functions/api/pago.js` y el enlace del pie de página en `index.html`.
 
 **Cambiar un precio o agregar un sabor:** hazlo en `index.html` (lo que ve el cliente) y en `functions/api/pago.js` (lo que se cobra). Si no coinciden, el pago se detiene y no se cobra nada.
+
+**Cambiar puntos u horarios:** hazlo en `index.html` (sección _Entregas_, listas del carrito y pie de página) y en `functions/api/pago.js`.
+
+**Cerrar un día (festivo o descanso):** agrega la fecha a `SIN_ENTREGA`, al inicio de `app.js`, con el formato año-mes-día. La página pasa los pedidos al siguiente día disponible.
 
 **Cambiar una receta o una regla:** actualiza `avisos.html`, también la fecha del final. Si cambia un ingrediente, revisa la tabla de alérgenos.
 
